@@ -39,11 +39,38 @@ The docs the agents read live in [`media-team/docs/`](media-team/docs). They are
 - `metrics-pipeline.md`: channels, append-only snapshots, baselines and honest comparisons;
 - `design-review.md`, `video-pipeline.md` and `engineering-contracts.md`.
 
+## 3D Animation Studio (`rollacode/3d-animation-studio`)
+
+An end-to-end 3D animated film and character production team built for local Blender 4.5+ and GPU workflows (RTX-class hardware, EU-legal MIT/Apache weights). One **Producer** starts with the team, learns your story/cast/hardware, and brings in specialists on demand:
+
+- **builds Pixar-grade hard-surface robots, props and modular environments** in pure Blender `bmesh` CAD (`0` holes, `0` non-manifold edges, `0` n-gons, raycast-verified `0` internal cavities);
+- **produces blueprint-locked stylized 3D humanoids locally:** pairs `TRELLIS.2` (`1536` body + `1024` hero bust) as a locked 3D blueprint with pure-quad CAD garments/headgear/armor, `Make-It-Animatable v1` symmetrical rigging, `Cycles CUDA` 16-bit `Selected-to-Active` normal/AO baking and `Sheen = 0` WebP GLB delivery;
+- **animates grounded character performances** with Pure-FK relaxed arm pendulums, millimeter bone-parented hand-to-prop sockets, full-episode kinematics checks and animator-authored showcase walk/idle/action GLB clips;
+- **locks character consistency across 2D, voice and video:** master-face-locked studio pose sheets, 20-card LoRA datasets, local `Qwen3-TTS` voice casting/cloning, and zero-music hybrid `EEVEE Next AgX → Canon Keyframe → LTX-2.5 22B` clips;
+- **gates every milestone through a read-only `qa_critic`** who renders `6×–8×` macro defect sheets across 9 zones + hidden trap angles (`35°` turn, `Blink = 1.0`, `OVERHEAD 145°`, `Boot +22°` heel, `Squat 110°` knees) and blocks promotion until every zone passes `>= 8.5/10`.
+
+### Who is on the team
+
+| Role | Kind | What it does |
+|---|---|---|
+| Producer | manager | Owns the plan, canon registries, live master `.blend` integration and owner gates |
+| Planner | manager | Optional on-demand episode script, shot breakdown and look-dev milestone planner |
+| `modeler_3d`, `rigger_3d`, `animator`, `env_artist`, `videographer`, `sound_director` | workers | Started on demand in isolated sandboxes (`work/<role>/`) for bounded deliverables |
+| `qa_critic` | worker | Read-only independent `6×–8×` macro visual and physics critic |
+
+The studio docs live in [`3d-animation-studio/docs/`](3d-animation-studio/docs) (plus 6 reusable skills in [`3d-animation-studio/skills/`](3d-animation-studio/skills)):
+
+- `studio-standards.md`: single-integrator sandbox isolation, EU-legal MIT license rules and visual inspection gates;
+- `character-3d-pipeline.md`: pure Blender CAD for robots/props and the Blueprint-Locked Likeness pipeline for organic humanoids;
+- `animation-world-pipeline.md`: Pure-FK locomotion, millimeter prop sockets, clone-instancing decoupling and EEVEE Next AgX NaN-safe lighting;
+- `video-lora-voice-pipeline.md`: master-face canon locking, LoRA/pose datasets, local `Qwen3-TTS` voice canons and zero-music LTX-2.5 video;
+- `qa-critic-rubric.md`: 9-zone `8×` macro audit rubric, trap angles and kinematics/video gates.
+
 ## Install
 
 1. Install [Domios](https://domios.dev).
-2. Download `media-team.team` from the [latest release](../../releases/latest).
-3. Double-click it, or import it in Domios. Then start the team in your product's folder and say "start".
+2. Download `media-team.team` or `3d-animation-studio.team` from the [latest release](../../releases/latest).
+3. Double-click it, or import it in Domios. Then start the team in your project's folder and say "start".
 
 No setup fields are required. Leave them empty and the producer figures out the product, your language, your timezone and your channels.
 
