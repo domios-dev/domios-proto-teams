@@ -49,16 +49,21 @@ An end-to-end 3D animated film and character production team built for local Ble
 - **locks character consistency across 2D, voice and video:** master-face-locked studio pose sheets, 20-card LoRA datasets, local `Qwen3-TTS` voice casting/cloning, and zero-music hybrid `EEVEE Next AgX → Canon Keyframe → LTX-2.5 22B` clips;
 - **gates every milestone through a read-only `qa_critic`** who renders `6×–8×` macro defect sheets across 9 zones + hidden trap angles (`35°` turn, `Blink = 1.0`, `OVERHEAD 145°`, `Boot +22°` heel, `Squat 110°` knees) and blocks promotion until every zone passes `>= 8.5/10`.
 
+Since 0.4.0 the same team also runs **Clip Lab**, a fast line for 10-second 3D clips made from fresh dev and maker posts: a beat sheet first (approved by a critic in about two minutes), schematic Blender clay built with the shipped `scene_kit`, ten automatic pre-gate lint checks, styled keyframes from two parallel art directors, MiniMax H3 for fast action and an LTX "rigid" recipe for slow rigid scenes, one locked music track per clip, and owner Yes/No gates before anything is posted.
+
 ### Who is on the team
 
 | Role | Kind | What it does |
 |---|---|---|
-| Producer | manager | Owns the plan, canon registries, live master `.blend` integration and owner gates |
-| Planner | manager | Optional on-demand episode script, shot breakdown and look-dev milestone planner |
-| `modeler_3d`, `rigger_3d`, `animator`, `env_artist`, `videographer`, `sound_director` | workers | Started on demand in isolated sandboxes (`work/<role>/`) for bounded deliverables |
-| `qa_critic` | worker | Read-only independent `6×–8×` macro visual and physics critic |
+| Orchestrator (Producer) | manager | Owns the plan, canon, integration, owner gates and both lines (episodes and Clip Lab) |
+| Planner | manager | Episode script, shot breakdown and look-dev milestones |
+| `scout_producer`, `render_ops` | managers, on demand | Clip Lab: fresh-post scouting by likes per hour; render queues by post expiry, finishing and audio-verified delivery |
+| `scene_builder`, `art_director`, `art_director_2`, `prompt_build_engineer`, `render_node_ltx` | workers | Clip Lab: clay builds on `scene_kit`, keyframes split by scene, prompts, a secondary LTX node |
+| `critic` | worker | Clip Lab: beat sheet, clay gate (physics first), key glance and final gate with LTX A/B |
+| `modeler_3d`, `rigger_3d`, `animator`, `env_artist`, `videographer`, `sound_director` | workers | Episodes: started on demand in isolated sandboxes (`work/<role>/`) for bounded deliverables |
+| `qa_critic` | worker | Episodes: read-only independent `6×–8×` macro visual and physics critic |
 
-The studio docs live in [`3d-animation-studio/docs/`](3d-animation-studio/docs) (plus 6 reusable skills in [`3d-animation-studio/skills/`](3d-animation-studio/skills)):
+The studio docs live in [`3d-animation-studio/docs/`](3d-animation-studio/docs) (plus 11 reusable skills in [`3d-animation-studio/skills/`](3d-animation-studio/skills), including `clip-lab`, `clip-lab-prompting`, `clip-lab-scene-kit`, `blender-clay-checklist` and `h3-clay-pipeline`):
 
 - `studio-standards.md`: single-integrator sandbox isolation, EU-legal MIT license rules and visual inspection gates;
 - `character-3d-pipeline.md`: pure Blender CAD for robots/props and the Blueprint-Locked Likeness pipeline for organic humanoids;

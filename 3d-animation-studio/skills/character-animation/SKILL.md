@@ -18,7 +18,8 @@ description: Production 3D character animation in Blender 4.5+: Pure-FK relaxed 
 - Attach every carried or manipulated prop via a **bone-parented Empty socket** (`COPY_TRANSFORMS`, `CONSTANT` influence `0 -> 1 -> 0`) calibrated to `<= 1 mm` flush contact with zero handoff snap/teleport.
 - **Critical Ghost-Prop Safeguard:** Outside the active hold frame range, key **BOTH** `COPY_TRANSFORMS.influence = 0.0` **AND** `hide_render = True` / `hide_viewport = True` (`CONSTANT`) on the prop and all child meshes — `COPY_TRANSFORMS` overrides `scale = 0.001` if left active!
 
-## 4. Readable Pixar Acting & Staging
+## 4. Readable Stylised Acting & Snappy Beat-Synced Timing
+- Use physical character timing: short anticipation, fast caused action (4–12 frames), small overshoot, and crisp settle aligned to the 118–126 BPM Style v2 beat grid. Keep world physics consistent and reject floaty evenly-eased AI-morph drift.
 - **Lead with Eyes & Torso:** Over-the-shoulder reactions must rotate head + chest/spine enough to read clearly in the actual shot camera (not timid invisible head micro-turns).
 - **Causal 4-Beat Reactions:** Focus on task → hear/turn over shoulder → clear recognition pause & nod → deliberate prop grab / action → single clean exit turn.
 - **Stagger & Asymmetry:** Offset multi-character gaze reactions by `8–16 frames` and compose group shots as asymmetric depth triangles with distinct resting stances (contrapposto, hand on hip/belt, deliberate half-step forward) — never flat mannequin rows.

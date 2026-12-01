@@ -1,24 +1,24 @@
 ---
 name: blender-3d
-description: Headless and live Blender 4.5+ production modeling, CAD bmesh hard-surface geometry, local EU-legal image-to-3D reconstruction (TRELLIS.2), pure-quad retopology, Cycles CUDA PBR baking, and clean glTF/GLB packaging.
+description: Headless Blender 4.5+ scene construction, clean primitive and hard-surface bmesh blocking, fast Workbench matte clay + clamped 16-bit Z depth passes, Catmull-Rom clay-locked camera paths, and lab_lint preflight checks.
 ---
 
-# Blender & Local 3D Production
+# Blender 4.5+ Fast Workbench Clay & Scene Building
 
-## 1. Hard-Surface CAD vs. Organic Split-Hero
-- **Robots, drones, vehicles, props, modular world kits & character armor/boots/headgear:** Model directly in pure Blender `bmesh` + Bevel/Subdiv + Smooth/Auto-Smooth shading.
-  - Mandatory mesh gate: **`0` boundary holes, `0` non-manifold edges, `0` n-gons, `0` internal cavities** (raycast-verified).
-  - Never splice raw cylinder limbs onto organic scans (causes toy-like seam gaps).
-- **Stylized organic humanoids:** Use the **Blueprint-Locked Likeness MIT Pipeline** (`TRELLIS.2-4B` `1536_cascade` Body + `1024_cascade` dedicated Hero Bust). Align the symmetrized 1M Hero Bust as a locked 3D Blueprint so `modeler_3d` fits headgear, `+15°` 3/4-visible LED earpods, flat-tapered inlaid chin-straps, open collars, and sculpted pauldrons 1:1 (proven via a 2×4 identical-camera overlay), while `rigger_3d` snaps the clean quad face, calm-alert almond eyelids, and real 3D sculpted brows directly onto the bust.
-- **Avoid the Frankenstein Grafting Trap:** Never leave butchered scan armor, belts, collars, or skull ridges underneath replacement CAD parts, and never apply binary pixel-threshold masks to skin/fabric albedo. Replace mangled garments with unified pure-quad tailored meshes using **centered spherical deltoid shoulder domes** (`0` `OVERHEAD_145` armpit flaps), stop trousers cleanly inside boot shafts (`0` `+22°` rear heel poke-through), and smooth cranium crowns (`AO >= 0.96`).
+## 1. Core Scene Discipline
+- Run headless Blender (`<blender> -b --python build.py`) so every build is deterministic and append-only (`ideas/<idea>/vNNN/scene.blend`).
+- Match frame 0 to the source post's exact recognizable landmarks (`abs(x_clay/W - x_src/W) <= 0.03`). Never paste a photo onto a plane inside a 3D world.
+- **Real Art-Directed Sets & Non-Mockup Heroes:** Never stage a hero inside a bare void studio or ship crude box-mockup heroes. Build grounded art-directed sets with real architecture/depth layers, and model crisp beveled/sculpted hero silhouettes with glossy reflective material response ready to catch motivated highlights.
 
-## 2. Retopology, Baking & Shader Hygiene
-- **Pre-weld `xatlas` UV-seam slits (`dist = 0.0015m`) BEFORE `VOXEL REMESH`** so thin cloth and edges never turn into Swiss-cheese tunnel holes.
-- Avoid `DECIMATE` on deforming hero meshes (creates needle triangles); use clean uniform pure-quad retopology with concentric edge loops around eyelids, mouth, shoulders, elbows, hips, and knees.
-- **Hybrid Cycles CUDA Look-Dev Bake:** Project `16-bit` raw Tangent Normal + AO (`Selected-to-Active`) from the 1M `TRELLIS.2` body onto clean pure-quad garments (organic folds over fine micro-canvas weave), while protecting CAD metal/boots/hands with anisotropic brushed satin metal & pebbled leather.
-- **glTF / Three.js Color Fidelity:** Set **`Sheen Weight = 0.0`** on dark fabrics, keep dark matte skin at `Roughness 0.66–0.84` / `Specular IOR ~0.22` (`Subsurface = 0.0` in EEVEE to prevent blur), and use real dedicated **Emission** shaders (`Strength >= 4.0–5.0`) on glowing accents.
+## 2. Fast Workbench Clay + Clamped Z Depth
+- Render clay strictly with `BLENDER_WORKBENCH` (flat neutral matte material, shadows **off**, cavity/AO **off**), `512×640` (4:5), `243` frames (`10.125 s` @ `24 fps`). **Never use Cycles for clay.**
+- Export a same-camera 16-bit clamped Z depth pass (`0.4–12 m` interior, `1–65 m` exterior), near = white / far = black, finite values only.
+- Delete source lights from the clay render state and exclude all VFX/volume helpers (`VFX`, `Steam`, `Spark`, `Dust`, `Beam`, `Glow`, `Volume`, `Wave`) from clay and depth collections.
+- Iterate on sparse preview contact sheets (every 10–20 frames) before rendering the full 243 frames once for Clay Gate.
 
-## 3. Clean Automation & Spatial Checks
-- Author every scene build or upgrade as a **2×-verified idempotent Python script** (`--background ... --python ... -- --save`).
-- Before rendering long animations, run fast script checks for exact world bounding boxes, ground contact (`Z = 0.000` / exact deck height), camera framing, and prop clearances, plus 2-second multi-frame contact strips.
-- Never overwrite a live master `.blend` from a worker sandbox; deliver standalone `.blend`/`.glb` assets and idempotent integration scripts for the Producer to land after backup.
+## 3. Geometry, Contacts & Catmull–Rom Camera Hygiene
+- **Grounding:** `abs(part_bottom_z - support_top_z) <= 0.01 m` at f0, every contact/apex, and f242; connected attachments `<= 0.02 m`.
+- **Zero depth slits & pop-ins:** Overlap joined wall seams (`<= 0.001 m`) so zero interior black void leaks appear in depth; never keyframe `hide_render` to pop props in/out.
+- **One continuous camera:** Use ONE Catmull–Rom path with rhythmic ease-out snaps on Style v2 bar lines, zero edit cuts, `min_clearance >= 0.45 m` (`>= 0.60 m` around walls/portals), and active motion across the `1–2 s` clay reveal window.
+- **Keyframes at their own frame indices:** Export clean reference stills at the exact frame indices of key beats/drop poses for Art Director keyframing.
+- Run `python <workspace>/lab_lint.py <idea>/job.json --export <idea>/vNNN --scene <idea>/vNNN/scene.blend` before submitting to Critic Clay Gate.

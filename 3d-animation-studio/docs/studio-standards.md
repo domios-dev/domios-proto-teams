@@ -1,34 +1,23 @@
-# Animation Studio Standards (Baked & Permanent)
+# Studio Standards & Core Canon (`v0.4.0` — Episodes + Clip Lab)
 
-Every standard below was proven in real 3D + AI hybrid production. Do not regress.
+## 1. Two Tracks, 4 Critic Gates & Append-Only Versioning
+- **Full Animated Episodes:** `orchestrator` + `planner` coordinate on-demand episode specialists (`modeler_3d`, `rigger_3d`, `animator`, `env_artist`, `art_director`, `videographer`, `sound_director`, `qa_critic`) without spawning clip-scouting managers.
+- **Clip Lab Quick Loops:** `post -> beat sheet (2-min critic) -> clay (scene_kit + lint) -> clay gate -> keys (key glance) -> H3 / LTX rigid A/B -> lab_finish -> final gate -> reply + Reels 9:16` — `orchestrator` + `planner` coordinate on-demand `scout_producer` and `render_ops`, parallel `scene_builder` lanes (Neon/Luna), **two parallel Art Directors (`art_director` + `art_director_2`, split by scene)**, `prompt_build_engineer`, `render_node_ltx`, and read-only `critic`.
+- Every mini-project, `.blend`, clay/depth export, GPU render take, and final master is **append-only**.
 
-## 1. Single-Integrator Sandbox Isolation
-- Specialists write **only** inside their own sandbox (`work/<role>/`) and reusable idempotent scripts (`tools/`).
-- Only the **Producer** backs up and lands scripts into the live master `.blend`, updates canonical manifests (`asset-manifest.json`, `geometry-manifest.json`, `voices-manifest.json`), and publishes review web releases.
+## 2. Cool = Everything Fits Together, Style Upgrade & First-Take Rule
+- **Cool = everything fits together:** Never repeat a template twist (no default exploded view) and never build generic sci-fi spire cities. Idea, tasteful music (deep/tech house `118–126 BPM`, or chill house / lo-fi picked from 3 candidates by ear — never comedy/cartoon tracks), confident smooth camera (1 move per bar, zero wobble/drift), weighty physics, and glossy reflective look all serve one feeling.
+- **Style upgrade that stays recognisable:** Author's photo is a starting point, not a 1:1 cage. Keep the hero recognisable (`<Picture 1>` is always a crop of the author's original image) while upgrading set, lighting, palette, materials, mood, and composition (low hero angles, foreground framing, depth layers, silhouettes against light).
+- **First-take rule:** Resolve the full look, `kf-f(N-1)` exact-clay-still keyframes, and short concrete prompt BEFORE the first GPU render.
 
-## 2. Hard-Surface CAD vs. Split-Hero Hybrid Humanoids
-- **Robots, drones, vehicles, props, architectural street kits & character armor/boots/headgear:** Build in pure Blender 4.5+ CAD (`bmesh` + Bevel/Subdiv + raycast zero-cavity verification). Mandatory geometry gate: `0` holes, `0` non-manifold edges, `0` n-gons, `0` internal cavities.
-- **Organic Pixar-style humanoids:** Never build sculpted faces in pure Python `bmesh` and never splice cylinder arms onto low-res scans. Use the **Split-Hero AAA Local MIT Pipeline** (`docs/character-3d-pipeline.md`): `TRELLIS.2-4B` (`1536_cascade` Body + `1024_cascade` Hero Head) + separate layered pure-quad CAD armor/boots/5-finger gloves/headgear/cloth skirt + Cycles CUDA 4K/2K 5-map bake + `Make-It-Animatable v1` neural rigging.
+## 3. `scene_kit`, Big/Few/Thick, Schematic Clay & Pre-Gate Lint
+- Start every Clip Lab build with a per-bar **beat sheet** in `ideas/<idea>/README.md` (~2-min `critic` approval) and build with `skills/clip-lab-scene-kit/scene_kit.py`.
+- **Big, few, thick:** Moving action objects `>= 40 px` (`6%` height), `<= 5` moving assemblies at once, `>= 2–3 cm` thick (`scene_kit` enforces `>= 2.2 cm`).
+- **Schematic clay is OK:** Blocked enclosed art-directed set (`0.0%` depth voids, never a void) + readable silhouette + physics checked first. Critics never reject clay on geometry polish (1 fix round, at most 2, then escalate).
+- Pass `lab_lint.py` with **0 errors** across all 10 pre-gate checks (camera inside/through geo, heading flips, static cam/hero, depth voids, hero crops, tiny moving objects, thin meshes, missing music file, keyframe off-by-one).
 
-## 3. EU-Legal Commercial Open-Weight Gate
-- Approved MIT/Apache local weights: `TRELLIS.2-4B` (MIT), `Make-It-Animatable v1` (MIT), `UniRig` (MIT, non-humanoid backup), `Qwen3-TTS` (Apache-2.0), `LTX-2.5` (open weights per project license check).
-- Disqualified: `Hunyuan3D-2.1` / `Hunyuan3D-2mv` / `TripoSG` (EU territory exclusions), `RigAnything` (non-commercial research only).
-
-## 4. Independent Read-Only `qa_critic` Gate
-- Full-body 3m previews conceal catastrophic close-up errors.
-- Every humanoid model/rig, animation revision, environment overhaul and video batch MUST pass `6x–8x` macro visual inspection by `qa_critic` (`>= 8.5/10` per zone, `0` showstoppers) before promotion.
-
-## 5. Character & World Visual Canon Gate
-- Keep clean label-free canonical face (`#01` 3/4, `#02` profile) and full-body outfit cards in `canon-refs/`.
-- Never batch-render keyframes, pose sheets, LoRA cards or video clips without wiring the character's canonical refs and visually checking 1 hero frame side-by-side against canon first.
-- Keep worlds calm and architectural: wide matte surfaces, restrained emissive accents, decoupled asymmetric props — zero busy neon floor spaghetti or uniform clone-instancing.
-
-## 6. Zero-Music Hybrid Video & Locked Voice Canon
-- Never put negative music words (`NO music`, `no score`, `no soundtrack`) in `CFG=1.0` LTX-2.5 prompts — specify raw dry documentary field-recording foley only.
-- Lock one canonical reference WAV per speaking character (`Qwen3-TTS` VoiceDesign → permanent zero-shot VoiceClone + `LTXVAudioVAEEncode` lip-sync) so voices never drift between shots or episodes.
-
-## 7. Clean Interactive Review Surfaces
-- Publish live interactive PBR `.glb` models with 4 embedded looping NLA clips (`00_Showcase`, `01_Idle`, `02_Walk/Roll`, `03_Action`, `export_optimize_animation_size=False`, `Sheen=0` on dark fabrics) directly into review galleries — never clutter galleries with rig-test MP4s or static deformation screenshots.
-
-## 8. Human-Paced Browser Safety
-- Any browser-driven generation runs at calm human pacing (`~1.25s` between actions) and stops immediately to notify the owner on any CAPTCHA, login or anti-bot gate.
+## 4. Dual-Node Routing, Expiry Queue, Finishing & Owner Gates
+- **Queue by post expiry**; **nothing is written off under 24h** (only 24h expiry or an owner "no" ends a scene).
+- **H3 for fast action & WOW**; **secondary-GPU LTX `'rigid'` recipe** (`512×640`, Canny Union 1.0 + `kf-f000.png` pinned in both passes + 1 peak key at its own index, split-stage render, LTX prompt describes ONLY what clay does) for slow rigid scenes ONLY, always with a **critic visual A/B vs H3**.
+- **Finishing & Reels:** 4:5 reply final via `lab_finish.py --mode single-synced` keeping the choreographed track (`-16 LUFS`, or `--keep-native-audio` if owner liked raw audio), plus an **IG Reels 9:16 version without clay (1080×1920, centered 4:5 with blurred/darkened fill, -14 LUFS, no text/logos)**.
+- **Scouting & Telegram:** Scout by likes/hour with **under 20 replies** (skip >30); **like target post once** on reply (never while scouting). Send neural renders to owner Telegram immediately as **MP4 documents only** (never clay videos or sheets), with **Yes/No buttons on finals only** and explicit **owner GO per outbound post**.

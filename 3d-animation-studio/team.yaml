@@ -1,23 +1,23 @@
 # 3d-animation-studio: Agentic Team Protocol (ATP) package
 name: rollacode/3d-animation-studio
-version: 0.2.0
+version: 0.4.1
 title: 3D Animation Studio
-description: "Produces 3D Pixar-style animated episodes, characters, rigs, props, environments, voice canons, LoRA datasets and hybrid AI video end to end on local Blender + GPU pipelines (TRELLIS.2, Make-It-Animatable, Qwen3-TTS, LTX-2.5). One Producer starts with the team and orchestrates on-demand 3D, animation, lighting, video, voice and independent read-only 8x macro QA-Critic specialists."
+description: "Produces both full stylised 3D animated episodes (characters, rigs, art-directed worlds, Qwen3-TTS voices, lip-sync, multi-shot masters) and first-try beat-synced Clip Lab loops locally across two GPU nodes (MiniMax H3 Ref2VA for fast action + secondary-GPU LTX-2.5 rigid recipe for slow rigid scenes). Includes the reusable Blender scene_kit, 2-minute pre-build beat sheet, 10 pre-gate lab_lint checks, two parallel Art Directors split by scene, expiry-ordered Render Ops, generalized accepted-prompts reference, and 4-stage read-only Critics."
 icon: icon.svg
 authors:
-  - name: Andrey Kovalev
+  - name: Domios Studio
     url: https://domios.dev
     role: author
 license: Apache-2.0
 when:
-  - create or polish a 3D animated film, episode or vertical short in Blender
-  - design canonical characters, neutral studio pose sheets and master-face-locked LoRA datasets
-  - build Pixar-grade hard-surface robots, props or modular 3D environments in Blender CAD
-  - reconstruct, retopologize, bake 4K/2K PBR maps and rig stylized 3D humanoids locally on GPU
-  - animate grounded 3D characters with pure-FK arms, millimeter hand-to-prop contacts and zero physics errors
-  - light and render EEVEE Next AgX scenes and produce zero-music hybrid LTX-2.5 22B video clips
-  - cast and lock consistent character voices via local TTS voice design, cloning and lip-sync audio stems
-  - run independent ruthless 8x macro visual QA audits on 3D characters, rigs, animations and video renders
+  - create or polish a multi-shot stylised 3D animated episode with characters, rigs, art-directed sets, Qwen3-TTS voices, lip-sync stems and -14 LUFS masters
+  - run the live Clip Lab loop (beat sheet -> scene_kit clay -> clay gate -> parallel keys + key glance -> H3 / LTX rigid A/B -> lab_finish -> final gate -> reply + IG Reels 9:16)
+  - build Blender 4.5+ scenes using clip-lab-scene-kit (scene_kit.py, build_template.py, beat sheet) passing all 10 pre-gate lab_lint checks by construction
+  - craft tasteful Style v2 clips where cool means everything fits together (deep/tech/chill house or lo-fi chosen from 3 candidates by ear, no template twists, big/few/thick, schematic clay + style upgrade)
+  - resolve the look before the first GPU render with Picture 1 as the author's original image and exact clay-still keyframes named kf-f(N-1) for clay/N.png
+  - route fast action to MiniMax H3 and slow rigid scenes to secondary-GPU LTX rigid (Canny Union 1.0 + f000 pinned in both passes + 1 peak key, split-stage) with critic visual A/B
+  - finish 4:5 reply clips via lab_finish --mode single-synced keeping the choreographed track or owner-liked native audio plus an IG Reels 9:16 version without clay (1080×1920, centered 4:5 with blurred/darkened fill, -14 LUFS, no text/logos)
+  - scout fresh (<24h) rising posts by likes per hour with under 20 replies, write nothing off under 24h, deliver videos-only Telegram reviews with Yes/No buttons on finals only and like the target post once on reply
 
 project: required
 
@@ -29,71 +29,56 @@ permissions:
 
 files:
   - path: docs/studio-standards.md
-    description: Core studio rules, single-integrator sandbox isolation, EU-legal MIT license gates, visual inspection gates and continuous-improvement baking
+    description: Core studio standards for episodes and Clip Lab — beat sheet first, scene_kit, cool = everything fits together, big/few/thick, first-take rule, expiry queue, Reels 9:16 and owner gates
   - path: docs/character-3d-pipeline.md
-    description: Pure Blender CAD pipeline for robots/props/armor and Split-Hero AAA local MIT pipeline (TRELLIS.2 1536/1024 + layered CAD + Cycles 4K/2K bake + Make-It-Animatable v1) for organic humanoids
+    description: Episode character and prop pipeline (Blender CAD for robots, props and armor; organic humanoid reconstruction, bake and rig)
   - path: docs/animation-world-pipeline.md
-    description: Grounded 2D locomotion, Pure-FK arm pendulums, bone-parented millimeter hand-to-prop sockets, clone-instancing decoupling and EEVEE Next AgX NaN-safe lighting
+    description: Episode animation and world rules (grounded locomotion, FK arm pendulums, hand-to-prop sockets, instancing, NaN-safe lighting)
   - path: docs/video-lora-voice-pipeline.md
-    description: Master-face canon locking, human-paced LoRA/pose dataset generation, Blender EEVEE to Gemini Canon to 2-Stage LTX-2.5 zero-music video, and local Qwen3-TTS voice canon locking
+    description: Episode character canon, LoRA and pose datasets, two-stage LTX video and local TTS voice canon
   - path: docs/qa-critic-rubric.md
-    description: Independent read-only 9-zone 8x macro 3D audit rubric, physics audit thresholds and zoomed LTX-2.5 video QA gates
+    description: Independent read-only 4-stage Critic rubric (beat sheet, clay gate with 10 lint checks & physics first, key glance, final gate with LTX visual A/B) plus 9-zone 8x macro episode QA
 
 memory:
-  - title: Single-integrator sandbox isolation
+  - title: Beat sheet first (2-min critic), clip-lab-scene-kit and 10 pre-gate lab_lint checks
     kind: rule
-    body: Specialists write only inside their own sandboxes (work/<role>/ and idempotent scripts in tools/). Only the Producer lands approved scripts into the live master .blend, canon registries and review web surfaces.
-    tags: [process, safety]
-  - title: Never approve without zoomed close-up visual inspection
+    body: Before opening Blender, write a per-bar beat sheet in ideas/<idea>/README.md and get ~2-minute critic approval. Build every scene with skills/clip-lab-scene-kit/scene_kit.py (big/few/thick — >=40 px moving objects, <=5 assemblies, >=2-3 cm thick, enclosed set with auto depth range) and pass all 10 lab_lint checks with 0 errors (camera inside/through geo, heading flips, static cam/hero, depth voids, hero crops, tiny moving objects, thin meshes, missing music, keyframe off-by-one).
+    tags: [scene-kit, beat-sheet, lint]
+  - title: Cool = everything fits together (no template twists) and tasteful music
     kind: rule
-    body: Full-body 3m thumbnails hide catastrophic defects (amputated thumbs, Swiss-cheese coat holes, melted boots, floating ankle bones, face drift). Always inspect 6x-8x macro crops via read_file and pass major assets through the read-only qa_critic before promotion.
-    tags: [qa, visual]
-  - title: Hard-surface CAD vs Split-Hero hybrid humanoids
-    kind: learning
-    body: Pure Blender bmesh CAD + Bevel/Subdiv + raycast zero-cavity verification delivers 10/10 Pixar robots, drones, props, streets and armor, but fails on organic sculpted human faces. For humanoids, combine TRELLIS.2 1536/1024 split body+head organic base with separate layered CAD armor/boots/hands/skirt and Make-It-Animatable v1 neural rigging.
-    tags: [3d, characters]
-  - title: Verify EU-legal commercial licenses before adopting any 3D or rig model
+    body: Never repeat gimmicks or default exploded views and never build generic sci-fi cities. Idea, cool tasteful music (deep/tech house 118-126 BPM or chill house/lo-fi picked from 3 candidates by ear — never comedy/cartoon tracks), confident eased camera (1 move/bar, zero wobble), weighty physics checked FIRST and glossy look must serve one earned feeling.
+    tags: [taste, music, camera, creative]
+  - title: First-take rule, Picture 1 original image and kf-f(N-1) exact clay-still keys
     kind: rule
-    body: Stay on MIT/Apache open weights (TRELLIS.2-4B, Make-It-Animatable v1, UniRig, Qwen3-TTS). Reject weights with EU territory exclusions or non-commercial clauses (such as Hunyuan3D-2.1/2mv, TripoSG, RigAnything).
-    tags: [legal, 3d]
-  - title: Character visual canon gate before any restyle or video batch
+    body: Resolve the full visual look BEFORE the first GPU render. Picture 1 is always a clean crop of the author's original post image (never regenerated). Generate keyframes strictly from the exact clay still (+ f000 for palette cues, never other styled keys) and name them kf-f(N-1).png for 1-based clay/N.png. Treat the author photo as a starting point — style upgrade set, light, glossy materials and composition while keeping the hero recognisable.
+    tags: [keyframes, first-take, style-upgrade]
+  - title: Schematic clay OK — critics never reject on geometry polish (max 1-2 fix rounds)
     kind: rule
-    body: Never restyle or batch-render a character keyframe, pose sheet, LoRA card or LTX-2.5 clip without wiring the character's label-free canonical face and outfit reference cards and visually checking 1 hero frame side-by-side against canon first.
-    tags: [canon, video]
-  - title: Zero music words in CFG=1.0 LTX-2.5 prompts
+    body: Clay may be SCHEMATIC (boxing/primitives) with a readable silhouette, blocked enclosed set (never a void), believable physics, WOW and confident camera — the glossy look comes from refs, keyframes and short concrete prompts. Critics run 4 stages (beat sheet, clay gate, key glance, final gate; physics first), never reject clay on geometry polish, and allow 1 fix round (at most 2) before escalating.
+    tags: [clay, critic, gates]
+  - title: H3 for fast action vs LTX rigid recipe (Canny Union 1.0, split-stage, critic visual A/B)
     kind: learning
-    body: Writing negative phrases like "NO music, NO soundtrack" inside CFG=1.0 video prompts causes the model to generate background music anyway. Describe only raw dry documentary field-recording foley and room ambience.
-    tags: [video, audio]
-  - title: Millimeter hand-to-prop sockets and visibility hygiene
-    kind: learning
-    body: Every held prop must attach via a bone-parented Empty socket with COPY_TRANSFORMS (CONSTANT 0->1->0). Outside the active window, key BOTH constraint influence=0 and hide_render/hide_viewport=True (CONSTANT) because COPY_TRANSFORMS overrides scale=0.001.
-    tags: [animation, rigging]
-  - title: EEVEE Next AgX NaN-safety on RTX GPUs
-    kind: learning
-    body: Keep use_raytracing=False, clamp_surface_direct<=2.5, clamp_surface_indirect<=1.5, camera DoF OFF and Compositor GLARE muted. Avoid tight-spread AREA lights on close-ups; use soft-radius POINT lights for hero face fills.
-    tags: [lighting, blender]
-  - title: Live animated GLBs instead of static rig-test clutter
+    body: Route fast action, deformation and WOW motion strictly to MiniMax H3 (positive-only 3-block CFG 1.0 prompt, empty ref_audios, zero music words). Use secondary-GPU LTX ONLY for slow rigid scenes with the ltx_rigid recipe (Canny Union 1.0 + approved kf-f000 pinned in both passes + 1 approved peak key at its own index, split-stage render to save RAM, LTX prompt describes ONLY what the clay does) and ALWAYS require a critic visual A/B vs H3 before owner delivery. Never stack LTX restyle on H3.
+    tags: [gpu, h3, ltx-rigid]
+  - title: Queue by post expiry, nothing written off under 24h and <20 replies scouting
     kind: rule
-    body: Never publish rig-test MP4s or static turnaround/deformation screenshots to owner review galleries. Export 4 clean looping embedded glTF NLA clips (00_Showcase, 01_Idle, 02_Walk/Roll, 03_Action) with export_optimize_animation_size=False and Sheen=0 on dark fabrics.
-    tags: [3d, review]
-  - title: Avoid the Frankenstein grafting trap on 3D characters
-    kind: learning
-    body: Never recess butchered scan torsos, belts, collars or skull ridges underneath replacement CAD armor, and never use binary pixel-threshold masks on face/skin albedo. Replace mangled garments with unified pure-quad tailored meshes using centered spherical deltoid shoulder domes (0 armpit flaps at OVERHEAD_145), stop trousers cleanly inside boots (0 heel poke-through at +22deg), weight the head 100% rigidly (0mm headgear shear at 35deg yaw), and audit all hidden trap angles.
-    tags: [3d, qa]
-  - title: Blueprint-locked 3D likeness over freehand sculpting
-    kind: learning
-    body: Never rebuild humanoid faces, eyelids, headgear, collars or pauldrons by eye. Align the symmetrized 1M TRELLIS.2 Hero Bust (1024_cascade from #01 Master Face Canon) as a locked 3D blueprint so modeler_3d fits CAD headgear/collar/pauldrons 1:1 (proven via 2x4 identical-camera overlay) and rigger_3d snaps the clean quad face, calm almond eyelids (~25% iris coverage) and real 3D sculpted brows directly onto it.
-    tags: [3d, likeness]
-  - title: Hybrid 1M garment bake and animator-authored showcase GLBs
-    kind: learning
-    body: Project Cycles CUDA 16-bit Selected-to-Active normals and AO from the 1M body scan onto clean pure-quad garments over fine micro-canvas weave (Sheen=0), protect CAD metal/boots/hands with brushed satin metal and pebbled leather, keep matte skin velvety (Roughness 0.66-0.84, Specular ~0.22, crown AO >= 0.96), and have animator author the final looping review GLB walk/idle/action clips instead of shipping raw rigger test loops.
-    tags: [3d, lookdev, animation]
-  - title: Respect browser and human verification gates
+    body: Rank fresh (<24h) X/Threads scout candidates by likes per hour with under 20 replies (skip >30). Order render queues by post expiry so soonest-expiring rising posts ship first. While a post is under 24h, never archive a failing scene — fix clay, refs or prompt and re-render. Only 24h expiry or an owner "no" ends a scene.
+    tags: [scouting, queue, expiry]
+  - title: Keep choreographed track (or approved native audio), single clay band and IG Reels 9:16
     kind: rule
-    body: Never bypass or solve a CAPTCHA, login or anti-bot challenge. Use calm human-paced browser automation (~1.25s between clicks) and stop immediately to notify the owner whenever a human gate appears.
-    tags: [browser, safety]
+    body: Finish 4:5 reply clips strictly via lab_finish.py --mode single-synced (ONE synced clay band, zero closing clay slide) keeping the exact choreographed track (-16 LUFS, <= -1.5 dBTP) — or keep the raw render's native audio (--keep-native-audio) whenever the owner liked it. Always export a clean IG Reels 9:16 version without clay (1080×1920, centered 4:5 with blurred/darkened fill, -14 LUFS, no text/logos) alongside approved finals. Talking episodes use Qwen3-TTS + MiniMaxH3AddGuide (-14 LUFS).
+    tags: [finish, audio, reels]
+  - title: Videos-only Telegram (Yes/No on finals only), owner GO and like target post once
+    kind: rule
+    body: Send every finished neural render to owner Telegram immediately as an MP4 document (labelled as intermediate); clay videos and sheets never go to the owner. Put Yes/No approval buttons on finals only. Require explicit owner GO per outbound post, ship one reply with clip + project link, and like the exact target post once on reply (scouts never like while scouting).
+    tags: [delivery, telegram, owner-gate]
 
 skills:
+  - path: skills/clip-lab-scene-kit
+  - path: skills/clip-lab
+  - path: skills/clip-lab-prompting
+  - path: skills/blender-clay-checklist
+  - path: skills/h3-clay-pipeline
   - path: skills/blender-3d
   - path: skills/rigging-skinning
   - path: skills/character-animation
@@ -104,42 +89,120 @@ skills:
 roles:
   orchestrator:
     kind: manager
-    name: Producer
+    name: Orchestrator
     start: with_team
-    description: Showrunner, creative lead and single integrator; owns visual/voice canon, dispatches on-demand studio specialists, gates quality through qa_critic and ships clean review milestones to the owner.
-    skills: [blender-3d, rigging-skinning, character-animation, cinematography-lighting, anti-slop-acting-dialogue, video-production]
-    files:
-      - docs/studio-standards.md
-      - docs/character-3d-pipeline.md
-      - docs/animation-world-pipeline.md
-      - docs/video-lora-voice-pipeline.md
-      - docs/qa-critic-rubric.md
+    description: Studio director; leads both full animated episodes and Clip Lab sprints, coordinates two parallel Art Directors split by scene, enforces all 4 Critic checkpoints, keeps nothing written off under 24h and oversees owner delivery.
+    skills: [clip-lab, clip-lab-scene-kit, clip-lab-prompting, blender-clay-checklist, h3-clay-pipeline, video-production, anti-slop-acting-dialogue]
+    files: [docs/studio-standards.md, docs/character-3d-pipeline.md, docs/animation-world-pipeline.md, docs/video-lora-voice-pipeline.md, docs/qa-critic-rubric.md]
     instructions_file: managers/orchestrator.md
 
   planner:
     kind: manager
     name: Production Planner
-    start: on_demand
-    description: Plans multi-episode schedules, parallel asset waves and dependency graphs when the Producer runs large multi-track sprints.
+    start: with_team
+    description: Breaks multi-shot animated episodes and parallel Clip Lab sprints into collision-free waves, beat-sheet-first schedules, expiry-ordered GPU queues and 4-stage Critic/QA gates.
     model:
       same_as: orchestrator
-    files: [docs/studio-standards.md, docs/character-3d-pipeline.md, docs/video-lora-voice-pipeline.md]
+    skills: [clip-lab, clip-lab-scene-kit, h3-clay-pipeline]
+    files: [docs/studio-standards.md, docs/character-3d-pipeline.md, docs/video-lora-voice-pipeline.md, docs/qa-critic-rubric.md]
     instructions_file: managers/planner.md
+
+  scout_producer:
+    kind: manager
+    name: Scout / Producer
+    start: on_demand
+    description: On-demand Clip Lab manager; scouts fresh (<24h) rising posts ranked by likes per hour with under 20 replies, writes nothing off under 24h, gets explicit owner GO per outbound post and likes the target post once on reply.
+    model:
+      same_as: orchestrator
+    skills: [clip-lab]
+    files: [docs/studio-standards.md]
+    instructions_file: managers/scout_producer.md
+
+  render_ops:
+    kind: manager
+    name: Render Ops
+    start: on_demand
+    description: On-demand render manager; orders GPU queues by post expiry, runs the mandatory pre-queue checklist, routes fast action to H3 and slow rigid scenes to secondary-GPU LTX rigid, finishes via lab_finish (choreographed track or approved native audio + IG Reels 9:16 no-clay) and sends videos-only Telegram updates with Yes/No on finals.
+    model:
+      same_as: orchestrator
+    skills: [clip-lab, clip-lab-prompting, h3-clay-pipeline, video-production]
+    files: [docs/studio-standards.md, docs/qa-critic-rubric.md]
+    instructions_file: managers/render_ops.md
+
+  scene_builder:
+    kind: worker
+    name: Scene Builder
+    description: Parallel Blender 4.5+ scene builder (Neon and Luna) starting with a 2-min critic-approved beat sheet, building big/few/thick schematic clay with clip-lab-scene-kit (scene_kit.py) and passing all 10 pre-gate lab_lint checks with 0 errors.
+    model:
+      same_as: orchestrator
+    skills: [clip-lab-scene-kit, clip-lab, blender-clay-checklist, blender-3d, character-animation]
+    files: [docs/studio-standards.md, docs/qa-critic-rubric.md]
+    instructions_file: workers/scene_builder.md
+
+  art_director:
+    kind: worker
+    name: Art Director A
+    description: First of two parallel Art Directors (split by scene); resolves the first-take style upgrade before GPU using Picture 1 (author's original image) and exact clay-still keyframes named kf-f(N-1) for clay/N.png.
+    model:
+      same_as: orchestrator
+    skills: [clip-lab, clip-lab-prompting, cinematography-lighting]
+    files: [docs/studio-standards.md]
+    instructions_file: workers/art_director.md
+
+  art_director_2:
+    kind: worker
+    name: Art Director B
+    description: Second parallel Art Director (split by scene with Art Director A) eliminating keyframe bottlenecks; resolves first-take style upgrades using Picture 1 (original author photo) and exact clay-still keyframes named kf-f(N-1) for clay/N.png.
+    model:
+      same_as: orchestrator
+    skills: [clip-lab, clip-lab-prompting, cinematography-lighting]
+    files: [docs/studio-standards.md]
+    instructions_file: workers/art_director_2.md
+
+  critic:
+    kind: worker
+    name: Critic
+    description: Independent read-only 4-stage gatekeeper (beat sheet ~2 min, clay gate with physics first & 10 lint checks, key glance, final gate with LTX visual A/B); enforces cool = everything fits together, recognisable style upgrade, never rejects clay on geometry polish (1-2 rounds max).
+    model:
+      same_as: orchestrator
+    skills: [clip-lab, clip-lab-scene-kit, blender-clay-checklist, clip-lab-prompting, h3-clay-pipeline]
+    files: [docs/studio-standards.md, docs/qa-critic-rubric.md]
+    instructions_file: workers/critic.md
+
+  prompt_build_engineer:
+    kind: worker
+    name: Prompt & Build Engineer
+    description: Maintains clip-lab-scene-kit (scene_kit.py), lab_lint pre-gate checks, lab_finish and short concrete prompts (H3 3-block + LTX rigid clay-only paragraph matching accepted-prompts reference).
+    model:
+      same_as: orchestrator
+    skills: [clip-lab-scene-kit, clip-lab, clip-lab-prompting, blender-clay-checklist, h3-clay-pipeline]
+    files: [docs/studio-standards.md, docs/qa-critic-rubric.md]
+    instructions_file: workers/prompt_build_engineer.md
+
+  render_node_ltx:
+    kind: worker
+    name: Secondary GPU Node (LTX)
+    description: Second local GPU node running the strict LTX-2.5 rigid recipe (Canny Union 1.0 + kf-f000 pinned in both passes + 1 peak key at its own index, split-stage render, clay-only prompt) for slow rigid scenes ONLY, always with critic visual A/B vs H3.
+    model:
+      same_as: orchestrator
+    skills: [clip-lab, clip-lab-prompting, video-production, h3-clay-pipeline]
+    files: [docs/studio-standards.md]
+    instructions_file: workers/render_node_ltx.md
 
   modeler_3d:
     kind: worker
     name: 3D Modeler
-    description: Builds zero-cavity Blender CAD hard-surface robots, drones, modular street/world kits, hero props and layered character CAD armor, boots, 5-finger gloves, headgear and clean quad cloth skirts.
+    description: Episode specialist building zero-cavity Blender CAD robots, drones, hero props, modular world kits and layered character gear — and schematic readable clay blocking for neural shots.
     model:
       same_as: orchestrator
-    skills: [blender-3d]
+    skills: [blender-3d, blender-clay-checklist, clip-lab-scene-kit]
     files: [docs/studio-standards.md, docs/character-3d-pipeline.md]
     instructions_file: workers/modeler_3d.md
 
   rigger_3d:
     kind: worker
     name: 3D Rigger
-    description: Runs the Split-Hero local MIT humanoid pipeline (TRELLIS.2 1536/1024 + pure-quad 4K/2K Cycles bake + Make-It-Animatable v1), integrates layered CAD armor/skirts, enforces exact L/R bone symmetry and bakes 4 embedded glTF NLA clips.
+    description: Episode specialist running EU-legal local humanoid reconstruction, pure-quad 4K/2K PBR baking, exact L/R symmetrical rigging, layered armor/cloth skirts and animated glTF/GLB delivery.
     model:
       same_as: orchestrator
     skills: [blender-3d, rigging-skinning]
@@ -149,49 +212,49 @@ roles:
   animator:
     kind: worker
     name: Animator
-    description: Crafts grounded Pixar-grade character acting, Pure-FK relaxed arms, 2D direction-aware locomotion, millimeter hand-to-prop contacts and zero-violation full-episode physics audits.
+    description: Episode specialist crafting grounded character acting, Pure-FK relaxed arms, millimeter hand-to-prop contacts, believable consistent physics, Catmull-Rom clay-locked cameras and clean Workbench clay + Z depth passes.
     model:
       same_as: orchestrator
-    skills: [blender-3d, character-animation, anti-slop-acting-dialogue]
+    skills: [blender-3d, character-animation, blender-clay-checklist, anti-slop-acting-dialogue]
     files: [docs/studio-standards.md, docs/animation-world-pipeline.md]
     instructions_file: workers/animator.md
 
   env_artist:
     kind: worker
     name: Environment & Lighting Artist
-    description: Audits shot cameras, decouples clone-instancing, integrates modular world kits flush to deck, upgrades weathered PBR shaders and locks Deakins-style EEVEE Next AgX NaN-safe lighting.
+    description: Episode specialist staging real art-directed sets flush to deck (never bare void studios), glossy reflective PBR materials, calibrated Z depth ranges and motivated lighting.
     model:
       same_as: orchestrator
-    skills: [blender-3d, cinematography-lighting]
+    skills: [blender-3d, cinematography-lighting, blender-clay-checklist]
     files: [docs/studio-standards.md, docs/animation-world-pipeline.md]
     instructions_file: workers/env_artist.md
 
   videographer:
     kind: worker
-    name: Video & Dataset Producer
-    description: Produces master-face-locked studio pose sheets, clean-architecture LoRA datasets, Gemini Canon keyframes and 2-stage local LTX-2.5 22B zero-music video clips with zoomed QA strips.
+    name: Videographer
+    description: Episode video specialist running local MiniMax H3 Ref2VA split renders, keyframes at their own exact frame indices, positive-only CFG 1.0 prompts, Union depth calibration and LTX-2.5 rigid A/B takes.
     model:
       same_as: orchestrator
-    skills: [video-production, cinematography-lighting, anti-slop-acting-dialogue]
+    skills: [h3-clay-pipeline, clip-lab-prompting, video-production, cinematography-lighting]
     files: [docs/studio-standards.md, docs/video-lora-voice-pipeline.md, docs/qa-critic-rubric.md]
     instructions_file: workers/videographer.md
 
   sound_director:
     kind: worker
     name: Voice & Sound Director
-    description: Writes naturalistic anti-slop dialogue, runs local Qwen3-TTS VoiceDesign/VoiceClone auditions to lock permanent character Voice Canons, synthesizes non-verbal bot telemetry and prepares LTXVAudioVAEEncode lip-sync stems.
+    description: Episode and clip audio specialist writing anti-slop dialogue, locking permanent local Qwen3-TTS voice canons, generating ASR-checked MiniMaxH3AddGuide lip-sync stems, auditioning 3 tasteful music candidates by ear (deep/tech/chill house or lo-fi) and mastering to -14/-16 LUFS.
     model:
       same_as: orchestrator
-    skills: [anti-slop-acting-dialogue, video-production]
+    skills: [anti-slop-acting-dialogue, h3-clay-pipeline, clip-lab]
     files: [docs/studio-standards.md, docs/video-lora-voice-pipeline.md]
     instructions_file: workers/sound_director.md
 
   qa_critic:
     kind: worker
     name: QA Critic
-    description: Independent read-only Pixar Art Director and Technical QA Critic who renders 6x-8x macro defect maps across 9 zones, audits physics and video faces, and blocks promotion until every zone scores >= 8.5/10.
+    description: Independent read-only episode macro and shot auditor running 9-zone 8x macro 3D character/rig checks, lip-sync and audio gates, no-void-set / glossy-material checks and frame-indexed verdicts.
     model:
       same_as: orchestrator
-    skills: [cinematography-lighting, rigging-skinning, character-animation, video-production]
+    skills: [h3-clay-pipeline, cinematography-lighting, rigging-skinning, character-animation, blender-clay-checklist]
     files: [docs/studio-standards.md, docs/qa-critic-rubric.md]
     instructions_file: workers/qa_critic.md

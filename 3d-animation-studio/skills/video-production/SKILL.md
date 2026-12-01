@@ -1,32 +1,25 @@
 ---
 name: video-production
-description: Hybrid 3D-to-AI video and dataset production on local GPUs: Blender EEVEE RGB layout passes, master-face-locked studio pose sheets and LoRA datasets, canon-locked Gemini keyframes, 2-stage LTX-2.5 22B zero-music video generation, Qwen3-TTS locked voice canon, and zoomed QA.
+description: Dual-node local GPU video production — MiniMax H3 for fast action & WOW scenes, LTX-2.5 rigid recipe (Canny Union 1.0 + f000 pinned in both passes + 1 peak key, split-stage, critic visual A/B, clay-only prompt) for slow rigid scenes, first-take look resolution, kf-f(N-1) indexing, lab_finish single-synced, and IG Reels 9:16 no-clay delivery.
 ---
 
-# Hybrid 3D + Local GPU Video, Dataset & Voice Production
+# Dual-Node Local GPU Video Production (`v0.4.0`)
 
-## 1. Visual Canon Lock First (Hard Gate)
-1. Generate 4 neutral studio face/bust cards (`#01–#04`), inspect at full `1024×1024` via `read_file`, and freeze clean label-free `<char>-face-canon.jpg` (`#01` 3/4) and `<char>-face-profile-canon.jpg` (`#02` profile) plus full outfit turnaround in `canon-refs/`.
-2. **Hard Rule:** NEVER restyle a character keyframe, generate a studio pose sheet, build a LoRA dataset, or launch a video batch without wiring the character's canonical face and outfit cards and visually inspecting 1 hero frame side-by-side against canon first.
-3. Never wire noisy floor-pattern style sheets into character keyframes.
+## 1. First-Take Rule, `<Picture 1>` & `kf-f(N-1)` Keyframes
+- Resolve the full look (original author photo crop `<Picture 1>`, exact-clay-still keyframes, glossy material response, lighting, short concrete prompt) **before the first GPU render**.
+- Name keyframes strictly **`kf-f(N-1).png` for 1-based `clay/N.png`** (`clay/0001.png -> kf-f000.png`). Generate each keyframe ONLY from its target clay still (+ `f000` for palette/material cues, never other styled keyframes).
 
-## 2. Studio Pose Sheets & Clean LoRA Datasets
-- **Studio Pose Sheets (`16:9`, 4 full-body poses/sheet):** Smooth neutral matte grey cyclorama, clean studio rim lighting, label-free, zero ghost arms, zero diagram arrows, zero extra limbs.
-- **LoRA Datasets (`20` cards, `1024×1024`):** Balanced lighting groups (Nocturnal, Golden, Accent) on calm dark matte architectural surfaces with shallow-DOF bokeh — zero floor noise or dense cloned clutter.
-- **Browser Safety:** Keep browser generation human-paced (`~1.25s` between UI steps), stop immediately and report `needs human` on any CAPTCHA/login gate, and close the browser afterward to release VRAM.
+## 2. Primary MiniMax H3 (Fast Action) vs secondary-node LTX `'rigid'` (Slow Rigid Only)
+- **Clay Gate + Key Glance First:** Never run a GPU render before `critic` approves both Clay Gate (physics first + `lab_lint` 0 errors) and Key Glance.
+- **Primary MiniMax H3 Ref2VA:** Always handles **fast action, deformation, multi-part motion, and big WOW scenes**. One GPU job at a time via `lab_runner.py`, fixed sampler (`SigmaShift 12/3`, CFG 1.0, `res_multistep` / `simple`, 20 steps), Union `0.28–0.32` (up to `0.36`), short concrete positive-only 3-block prompt, empty `ref_audios`, zero `music` wording.
+- **Secondary GPU Node — LTX-2.5 `'rigid'` Recipe (`ltx_rigid`):**
+  - Strictly for **slow, rigid scenes** (static/rigid objects, slow camera moves) — never for fast WOW action.
+  - **Recipe:** `512×640`, **Canny Union `1.0`**, approved **`kf-f000.png` pinned in BOTH passes** + **one approved peak keyframe at its own exact index**, **split-stage render to save RAM**, LUT chroma `>= 0.95`.
+  - **Prompt:** Short concrete flowing paragraph describing **ONLY what the clay does** (zero H3 tags, zero invented actions).
+  - **Critic Visual A/B Required:** Every LTX `'rigid'` output undergoes a `critic` visual A/B against H3 before owner delivery. **Never stack an LTX restyle pass on top of an H3 render.**
 
-## 3. Zero-Music 2-Stage `LTX-2.5 22B` Hybrid Video Formula
-1. Export cut-free `24 fps` **Blender EEVEE Next RGB** layout clips (`8n+1` frame lengths, `16 spp`) + clean keyframe stills (`32 spp`).
-2. Paint canon-locked Start / Mid / End Pixar keyframes faithful pixel-for-pixel to Blender framing.
-3. Run **2-Stage `LTX-2.5 22B` + Layout IC-LoRA (`CFG = 1.0`)**:
-   - Stage 1 (`320×576`, loose layout `0.36`, LoRA `0.72`) → Stage 2 (`640×1152` pure base Pixar refinement + native `48 kHz` audio).
-   - **Sharp Wide-Shot Faces:** Pin a mid-clip keyframe at a frame index strictly divisible by `8` (`frame_idx = 8n`, e.g. `56` or `72`).
-   - **Zero Tail Ghosting:** Use `end_strength = 0.0` (Start-only) on subtle camera push-ins or calm holds.
-   - **Zero-Music Audio Rule:** In `CFG = 1.0`, negative words like `NO music` or `no soundtrack` trigger background music! Never mention music/score/soundtrack at all — describe raw dry documentary field-recording foley only.
-
-## 4. Locked Voice Canon (`Qwen3-TTS`) & Lip-Sync
-- Audition 3 grounded close-mic variants per speaking character via local `Qwen3-TTS-12Hz-1.7B-VoiceDesign` (`6–9s` WAVs normalized to `-2 dBFS`) + procedural telemetry palettes for non-verbal drones.
-- Freeze each owner-approved WAV into `voice-canon/` and generate all episode lines via **`Qwen3-TTS-12Hz-1.7B-Base` zero-shot `generate_voice_clone`** (including cross-lingual dubs). Feed `48 kHz` dialogue stems into `LTXVAudioVAEEncode` for lip-sync or mix over dry foley at `-14 LUFS`.
-
-## 5. Mandatory Zoomed Video QA
-- Inspect `2.5×` zoomed face crops (Start / Mid / End vs `#01/#02`) AND the last 5 frames (tail-ghosting check) on EVERY rendered clip before stitching a master.
+## 3. Finishing, Audio, Reels 9:16 & Owner Telegram Updates
+- Audit raw renders with `lab_lint --render` (`f0–f20` saturation `>= 0.045`).
+- Finish 4:5 reply masters via `python <workspace>/lab_finish.py <run_dir> --mode single-synced [--music <track>]` (keep the choreographed track at `-16 LUFS`, or `--keep-native-audio` if the owner liked the raw's native audio).
+- Export a clean **IG Reels `9:16` version without the clay reveal band (`1080×1920`, centered 4:5 with blurred/darkened fill, `-14 LUFS`, no text/logos)** alongside every approved final.
+- Send finished neural renders to owner Telegram immediately as MP4 documents (labelled as intermediate); **clay videos and sheets never go to the owner**; **Yes/No buttons are on finals only**.

@@ -7,18 +7,18 @@
 4. For wheeled/multi-legged bots: center wheel hubs to `0.000 mm` wobble, compute exact caster gear ratios, and verify flat-footed IK contact at `Z = 0.000`.
 5. Keep `Sheen Weight = 0.0` on all dark fabrics/plastics so `KHR_materials_sheen` does not wash dark materials grey in glTF/Three.js.
 
-## B. Organic Stylized Humanoids (Blueprint-Locked Likeness AAA Local MIT Pipeline)
-Single-image full-body 3D scans starve the face of voxel resolution and melt rigid armor, boots, hands and layered cloth into one lump — while rebuilding faces/headgear freehand "by eye" loses canonical likeness. Always build humanoids in **three Blueprint-Locked layers**:
+## B. Organic Stylised Humanoids (Blueprint-Locked Likeness Local MIT Pipeline)
+Single-image full-body 3D scans starve the face of voxel resolution and melt rigid armor, boots, hands and layered cloth into one lump — while rebuilding faces/headgear freehand "by eye" loses canonical likeness. Always build episode humanoids in **three Blueprint-Locked layers**:
 
 ### Layer 1: Dual 1M 3D Blueprints + Symmetrical Face Sculpt Transfer (`rigger_3d`)
 1. **Clean 1024×1024 Alpha Inputs:** Front full-body turnaround with naturally relaxed 5-finger hands (no floor shadow line) + dedicated native `1024×1024` `#01` Master Face bust (outer-border flood matte only so dark skin tones stay intact).
 2. **High-Poly Split Blueprints (`TRELLIS.2-4B`, MIT, `low_vram=True`):**
    - Body: `1536_cascade` (~4 GB VRAM, ~64s) → 1M-face sculpted garment/body blueprint.
-   - Dedicated Hero Head: `1024_cascade` (~5.3 GB VRAM, ~69s) → 1M-face Hero Bust blueprint (`~99%` canonical 4-angle face/headgear/collar/pauldron silhouette!). Export the exact head-alignment manifest so `modeler_3d` works in the identical millimeter space.
+   - Dedicated Hero Head: `1024_cascade` (~5.3 GB VRAM, ~69s) → 1M-face Hero Bust blueprint (~99% canonical 4-angle face/headgear/collar/pauldron silhouette). Export the exact head-alignment manifest so `modeler_3d` works in the identical millimeter space.
 3. **1:1 Blueprint-Snapped Clean Quad Face (`0` Holes, `0` N-gons, `X = 0.000`):**
    - Pre-weld `xatlas` UV-seam slits (`dist = 0.0015m`) BEFORE any remesh.
    - Snap the clean quad face mask directly onto the symmetrized skin-only 1M Hero Bust so cheekbones, V-jawline, slender nose, and serene lip line match canon 1:1.
-   - Sculpt calm-alert almond upper eyelids (~25% iris coverage + dark lash rim + smooth lateral corners) over recessed corneal eyeballs (rich radial iris, dark limbal ring, catchlights), plus watertight **3D sculpted quad eyebrows** casting real Contact AO (never blurry painted brow smudges!).
+   - Sculpt calm-alert almond upper eyelids (~25% iris coverage + dark lash rim + smooth lateral corners) over recessed corneal eyeballs (rich radial iris, dark limbal ring, catchlights), plus watertight **3D sculpted quad eyebrows** casting real Contact AO (never blurry painted brow smudges).
    - Separate intact underlying trousers cleanly beneath the waist, stopping cleanly inside the boot shaft so `+22°` ankle flex never pokes through the rear heel.
 
 ### Layer 2: Blueprint-Locked Hard-Surface CAD Armor, Boots, Hands & Unified Garments (`modeler_3d`)
@@ -31,4 +31,7 @@ Fit every silhouette-defining piece **1:1 directly against the aligned 1M Hero B
 1. Run **`Make-It-Animatable v1` (MIT, ~1.6s, ~3.5 GB VRAM)** on the body for 52 Mixamo joints + normal-aware skinning weights (never double-softmax normalized outputs; enforce `<= 0.1 mm` L/R symmetry; `foot.L/R` head at true ankle `Z ~ 78–85 mm`, horizontal `toe.L/R`).
 2. **Zero-Shear Head & Articulated Armor:** Weight the head `100%` rigidly to `head` (`head_neck_weights = 0` → `0.0 mm` chin-strap shear at `35°` yaw); bind pauldrons rigidly to damped `pauldron.L/R` helpers (paired with `±20–24°` clavicle lift on reaches `> 110°`); weight coat skirt exclusively to `skirt_front/side/back.L/R` bones (`0%` thigh weld); articulate knee shields smoothly across the knee hinge (`0` clipping, `0` shark-fins); calibrate `Blink_L/R` (`100%` sealed polar arc) + `Squint`, `Smile_Subtle`, `Focus_Brow`, `Mouth_Open`.
 3. **Hybrid Track B Look-Dev (`Cycles CUDA Selected-to-Active`):** Bake `16-bit` raw Tangent Normal + AO from the 1M `TRELLIS.2` body onto clean pure-quad garments (organic elbow/coat folds over fine micro-canvas weave, `Sheen = 0.0`), protect CAD metal/boots/hands with anisotropic brushed satin metal & pebbled leather, and keep skin velvety matte (`Roughness 0.66–0.84`, `Specular IOR ~0.22`, `Subsurface = 0.0` in EEVEE, cranium crown `AO >= 0.96`).
-4. **Animator-Authored Physical NLA GLB (`~6–10 MB` WebP):** Have `animator` author the 4 looping review clips (`00_Showcase`, `01_Idle`, `02_Walk`, `03_Action` — true heel-to-toe roll, hip bob/sway, Pure-FK arm lag, skirt follow-through, natural blinks) with `export_animation_mode='NLA_TRACKS'`, `export_bake_animation=True`, `export_optimize_animation_size=False`, and verify via factory-scene GLB re-import!
+4. **Animator-Authored Physical NLA GLB (`~6–10 MB` WebP):** Have `animator` author the 4 looping review clips (`00_Showcase`, `01_Idle`, `02_Walk`, `03_Action` — true heel-to-toe roll, hip bob/sway, Pure-FK arm lag, skirt follow-through, natural blinks) with `export_animation_mode='NLA_TRACKS'`, `export_bake_animation=True`, `export_optimize_animation_size=False`, and verify via factory-scene GLB re-import.
+
+## C. Schematic Clay Mode (Neural Clip Lab & Previs)
+When a shot will be rendered through the neural clay-to-render pipeline (`MiniMax H3 Ref2VA` or `LTX-2.5` rigid), do **not** burn hours on final CAD bevel polish: schematic boxing/primitives via `skills/clip-lab-scene-kit/scene_kit.py` are explicitly sufficient as long as silhouettes read cleanly (`>= 40 px` moving elements, `>= 2–3 cm` thickness), the set is enclosed (never a void), physics are weighty, and the camera is confident.
