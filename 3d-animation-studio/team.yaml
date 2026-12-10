@@ -1,8 +1,8 @@
 # 3d-animation-studio: Agentic Team Protocol (ATP) package
 name: rollacode/3d-animation-studio
-version: 0.4.1
+version: 0.5.0
 title: 3D Animation Studio
-description: "Produces both full stylised 3D animated episodes (characters, rigs, art-directed worlds, Qwen3-TTS voices, lip-sync, multi-shot masters) and first-try beat-synced Clip Lab loops locally across two GPU nodes (MiniMax H3 Ref2VA for fast action + secondary-GPU LTX-2.5 rigid recipe for slow rigid scenes). Includes the reusable Blender scene_kit, 2-minute pre-build beat sheet, 10 pre-gate lab_lint checks, two parallel Art Directors split by scene, expiry-ordered Render Ops, generalized accepted-prompts reference, and 4-stage read-only Critics."
+description: "Produces full rendered 3D scene films in Blender on the owner's chosen render branch (real-time EEVEE Next or offline Cycles) with an owner-gated evidence ladder, as well as full stylised 3D animated episodes (characters, rigs, art-directed worlds, Qwen3-TTS voices, lip-sync, multi-shot masters) and first-try beat-synced Clip Lab loops locally across two GPU nodes (MiniMax H3 Ref2VA for fast action + secondary-GPU LTX-2.5 rigid recipe for slow rigid scenes). Includes the reusable Blender scene_kit, 2-minute pre-build beat sheet, 10 pre-gate lab_lint checks, two parallel Art Directors split by scene, expiry-ordered Render Ops, generalized accepted-prompts reference, and 4-stage read-only Critics."
 icon: icon.svg
 authors:
   - name: Domios Studio
@@ -10,6 +10,7 @@ authors:
     role: author
 license: Apache-2.0
 when:
+  - build a full 3D scene film in Blender (brief -> layout -> isolated assets -> live master scene -> look-dev -> atmosphere & FX bakes -> evidence ladder -> critic full sweep -> finishing -> archive) and render it real-time (EEVEE Next) or offline (Cycles) as the owner picks
   - create or polish a multi-shot stylised 3D animated episode with characters, rigs, art-directed sets, Qwen3-TTS voices, lip-sync stems and -14 LUFS masters
   - run the live Clip Lab loop (beat sheet -> scene_kit clay -> clay gate -> parallel keys + key glance -> H3 / LTX rigid A/B -> lab_finish -> final gate -> reply + IG Reels 9:16)
   - build Blender 4.5+ scenes using clip-lab-scene-kit (scene_kit.py, build_template.py, beat sheet) passing all 10 pre-gate lab_lint checks by construction
@@ -28,6 +29,8 @@ permissions:
   browser: true
 
 files:
+  - path: docs/scene-film-pipeline.md
+    description: Renderer-agnostic scene film line — stages with owner gates, asset-first QC, one live master scene with owned slices, atmosphere & FX bakes, render-branch choice, evidence ladder, measured ablation, critic full sweep, finishing, frame reuse and archive
   - path: docs/studio-standards.md
     description: Core studio standards for episodes and Clip Lab — beat sheet first, scene_kit, cool = everything fits together, big/few/thick, first-take rule, expiry queue, Reels 9:16 and owner gates
   - path: docs/character-3d-pipeline.md
@@ -40,6 +43,26 @@ files:
     description: Independent read-only 4-stage Critic rubric (beat sheet, clay gate with 10 lint checks & physics first, key glance, final gate with LTX visual A/B) plus 9-zone 8x macro episode QA
 
 memory:
+  - title: Scene films climb the evidence ladder; full render only on owner GO
+    kind: rule
+    body: Before any full scene-film render, show stills, close-up crops, a labelled before/after against the approved original (same frame and crop) and a ~2 s motion test, each with owner GO. Start the full render only on explicit owner GO with the measured per-frame time budget. Full renders burn hours and lock the GPU.
+    tags: [scene-film, evidence-ladder, owner-gate]
+  - title: Diagnose render defects by measured ablation on a fixed crop
+    kind: learning
+    body: When noise, grain, flicker or artifacts appear, fix a crop and frame, toggle one factor at a time (shadow sampling, volumes, specular, normals, denoiser) and measure a metric (std-dev on a flat region, frame-to-frame delta). Ship the fix the measurement supports, never a plausible hypothesis; plausible causes are often wrong.
+    tags: [scene-film, render, diagnosis]
+  - title: Critic full sweep covers the whole frame, whole timeline, boosted exposure and motion
+    kind: rule
+    body: Never call a scene-film render clean from one crop or frame. The critic checks every frame of the whole timeline, repeats at boosted exposure/contrast to expose noise, banding and slices in the dark, and runs a temporal frame-to-frame check at real speed, before the owner sees anything.
+    tags: [scene-film, critic, qa]
+  - title: Volumes fade at bounds, near particles fade, everything baked
+    kind: rule
+    body: Every fog/mist volume fades to zero density at its bounds and global haze is a grade, not a dense scene-wide volume. Particles near the camera fade alpha by distance and cap emission. Bake all sims, wind, cloth and particles to disk with relative paths so renders are deterministic and approved test frames can be reused after diffing the seam frame.
+    tags: [scene-film, fx, determinism]
+  - title: Brightness by exposure; one live master scene with owned slices
+    kind: rule
+    body: Raise brightness with exposure or the view transform, never by pushing the key light (it flattens atmosphere). Keep one live master scene where every object/material slice has one owner and changes go through idempotent build modules; one render at a time under a render lock, never a second GUI Blender.
+    tags: [scene-film, lighting, live-scene]
   - title: Beat sheet first (2-min critic), clip-lab-scene-kit and 10 pre-gate lab_lint checks
     kind: rule
     body: Before opening Blender, write a per-bar beat sheet in ideas/<idea>/README.md and get ~2-minute critic approval. Build every scene with skills/clip-lab-scene-kit/scene_kit.py (big/few/thick — >=40 px moving objects, <=5 assemblies, >=2-3 cm thick, enclosed set with auto depth range) and pass all 10 lab_lint checks with 0 errors (camera inside/through geo, heading flips, static cam/hero, depth voids, hero crops, tiny moving objects, thin meshes, missing music, keyframe off-by-one).
@@ -74,6 +97,8 @@ memory:
     tags: [delivery, telegram, owner-gate]
 
 skills:
+  - path: skills/render-realtime-eevee
+  - path: skills/render-offline-cycles
   - path: skills/clip-lab-scene-kit
   - path: skills/clip-lab
   - path: skills/clip-lab-prompting
@@ -91,9 +116,9 @@ roles:
     kind: manager
     name: Orchestrator
     start: with_team
-    description: Studio director; leads both full animated episodes and Clip Lab sprints, coordinates two parallel Art Directors split by scene, enforces all 4 Critic checkpoints, keeps nothing written off under 24h and oversees owner delivery.
-    skills: [clip-lab, clip-lab-scene-kit, clip-lab-prompting, blender-clay-checklist, h3-clay-pipeline, video-production, anti-slop-acting-dialogue]
-    files: [docs/studio-standards.md, docs/character-3d-pipeline.md, docs/animation-world-pipeline.md, docs/video-lora-voice-pipeline.md, docs/qa-critic-rubric.md]
+    description: Studio director; leads scene films (asks the render-branch question at kickoff and enforces the evidence ladder), full animated episodes and Clip Lab sprints, coordinates two parallel Art Directors split by scene, enforces all Critic checkpoints, keeps nothing written off under 24h and oversees owner delivery.
+    skills: [render-realtime-eevee, render-offline-cycles, clip-lab, clip-lab-scene-kit, clip-lab-prompting, blender-clay-checklist, h3-clay-pipeline, video-production, anti-slop-acting-dialogue]
+    files: [docs/scene-film-pipeline.md, docs/studio-standards.md, docs/character-3d-pipeline.md, docs/animation-world-pipeline.md, docs/video-lora-voice-pipeline.md, docs/qa-critic-rubric.md]
     instructions_file: managers/orchestrator.md
 
   planner:
@@ -104,7 +129,7 @@ roles:
     model:
       same_as: orchestrator
     skills: [clip-lab, clip-lab-scene-kit, h3-clay-pipeline]
-    files: [docs/studio-standards.md, docs/character-3d-pipeline.md, docs/video-lora-voice-pipeline.md, docs/qa-critic-rubric.md]
+    files: [docs/scene-film-pipeline.md, docs/studio-standards.md, docs/character-3d-pipeline.md, docs/video-lora-voice-pipeline.md, docs/qa-critic-rubric.md]
     instructions_file: managers/planner.md
 
   scout_producer:
@@ -122,11 +147,11 @@ roles:
     kind: manager
     name: Render Ops
     start: on_demand
-    description: On-demand render manager; orders GPU queues by post expiry, runs the mandatory pre-queue checklist, routes fast action to H3 and slow rigid scenes to secondary-GPU LTX rigid, finishes via lab_finish (choreographed track or approved native audio + IG Reels 9:16 no-clay) and sends videos-only Telegram updates with Yes/No on finals.
+    description: On-demand render manager and scene-film render TD; owns render-branch settings (EEVEE Next or Cycles), measured noise and time budgets, determinism and frame reuse, one Blender render at a time under a render lock; for Clip Lab orders GPU queues by post expiry, runs the pre-queue checklist, routes H3 vs LTX rigid, finishes via lab_finish and sends videos-only Telegram updates with Yes/No on finals.
     model:
       same_as: orchestrator
-    skills: [clip-lab, clip-lab-prompting, h3-clay-pipeline, video-production]
-    files: [docs/studio-standards.md, docs/qa-critic-rubric.md]
+    skills: [render-realtime-eevee, render-offline-cycles, clip-lab, clip-lab-prompting, h3-clay-pipeline, video-production]
+    files: [docs/scene-film-pipeline.md, docs/studio-standards.md, docs/qa-critic-rubric.md]
     instructions_file: managers/render_ops.md
 
   scene_builder:
@@ -165,8 +190,8 @@ roles:
     description: Independent read-only 4-stage gatekeeper (beat sheet ~2 min, clay gate with physics first & 10 lint checks, key glance, final gate with LTX visual A/B); enforces cool = everything fits together, recognisable style upgrade, never rejects clay on geometry polish (1-2 rounds max).
     model:
       same_as: orchestrator
-    skills: [clip-lab, clip-lab-scene-kit, blender-clay-checklist, clip-lab-prompting, h3-clay-pipeline]
-    files: [docs/studio-standards.md, docs/qa-critic-rubric.md]
+    skills: [clip-lab, clip-lab-scene-kit, blender-clay-checklist, clip-lab-prompting, h3-clay-pipeline, render-realtime-eevee, render-offline-cycles]
+    files: [docs/scene-film-pipeline.md, docs/studio-standards.md, docs/qa-critic-rubric.md]
     instructions_file: workers/critic.md
 
   prompt_build_engineer:
@@ -196,7 +221,7 @@ roles:
     model:
       same_as: orchestrator
     skills: [blender-3d, blender-clay-checklist, clip-lab-scene-kit]
-    files: [docs/studio-standards.md, docs/character-3d-pipeline.md]
+    files: [docs/scene-film-pipeline.md, docs/studio-standards.md, docs/character-3d-pipeline.md]
     instructions_file: workers/modeler_3d.md
 
   rigger_3d:
@@ -216,27 +241,37 @@ roles:
     model:
       same_as: orchestrator
     skills: [blender-3d, character-animation, blender-clay-checklist, anti-slop-acting-dialogue]
-    files: [docs/studio-standards.md, docs/animation-world-pipeline.md]
+    files: [docs/scene-film-pipeline.md, docs/studio-standards.md, docs/animation-world-pipeline.md]
     instructions_file: workers/animator.md
 
   env_artist:
     kind: worker
     name: Environment & Lighting Artist
-    description: Episode specialist staging real art-directed sets flush to deck (never bare void studios), glossy reflective PBR materials, calibrated Z depth ranges and motivated lighting.
+    description: Layout, set dressing, look-dev and lighting for scene films and episodes; real art-directed sets (never bare void studios), owned slices in one live master scene via idempotent modules, brightness by exposure not key light, motivated lighting and calibrated Z depth ranges.
     model:
       same_as: orchestrator
-    skills: [blender-3d, cinematography-lighting, blender-clay-checklist]
-    files: [docs/studio-standards.md, docs/animation-world-pipeline.md]
+    skills: [blender-3d, cinematography-lighting, blender-clay-checklist, render-realtime-eevee, render-offline-cycles]
+    files: [docs/scene-film-pipeline.md, docs/studio-standards.md, docs/animation-world-pipeline.md]
     instructions_file: workers/env_artist.md
+
+  fx_artist:
+    kind: worker
+    name: FX Artist
+    description: Scene-film atmosphere and motion FX; volumes that fade to zero at their bounds, haze as a grade, camera-distance-faded particles, cloth/wind/particle sims baked to disk with relative paths, proven by measured ablation and short motion tests.
+    model:
+      same_as: orchestrator
+    skills: [blender-3d, render-realtime-eevee, render-offline-cycles]
+    files: [docs/scene-film-pipeline.md, docs/studio-standards.md]
+    instructions_file: workers/fx_artist.md
 
   videographer:
     kind: worker
     name: Videographer
-    description: Episode video specialist running local MiniMax H3 Ref2VA split renders, keyframes at their own exact frame indices, positive-only CFG 1.0 prompts, Union depth calibration and LTX-2.5 rigid A/B takes.
+    description: Episode video specialist running local MiniMax H3 Ref2VA split renders and LTX-2.5 rigid A/B takes; scene-film finishing and edit in Domios Video Studio (all-intra edit media, 16-bit masters with dithered encode, 9:16 cut from the same masters, one final deliverable, archive).
     model:
       same_as: orchestrator
     skills: [h3-clay-pipeline, clip-lab-prompting, video-production, cinematography-lighting]
-    files: [docs/studio-standards.md, docs/video-lora-voice-pipeline.md, docs/qa-critic-rubric.md]
+    files: [docs/scene-film-pipeline.md, docs/studio-standards.md, docs/video-lora-voice-pipeline.md, docs/qa-critic-rubric.md]
     instructions_file: workers/videographer.md
 
   sound_director:
@@ -246,15 +281,15 @@ roles:
     model:
       same_as: orchestrator
     skills: [anti-slop-acting-dialogue, h3-clay-pipeline, clip-lab]
-    files: [docs/studio-standards.md, docs/video-lora-voice-pipeline.md]
+    files: [docs/scene-film-pipeline.md, docs/studio-standards.md, docs/video-lora-voice-pipeline.md]
     instructions_file: workers/sound_director.md
 
   qa_critic:
     kind: worker
     name: QA Critic
-    description: Independent read-only episode macro and shot auditor running 9-zone 8x macro 3D character/rig checks, lip-sync and audio gates, no-void-set / glossy-material checks and frame-indexed verdicts.
+    description: Independent read-only episode and scene-film auditor running 9-zone 8x macro character/rig checks, isolated asset QC, the scene-film full sweep (whole frame, whole timeline, boosted exposure, temporal), lip-sync and audio gates and frame-indexed verdicts.
     model:
       same_as: orchestrator
-    skills: [h3-clay-pipeline, cinematography-lighting, rigging-skinning, character-animation, blender-clay-checklist]
-    files: [docs/studio-standards.md, docs/qa-critic-rubric.md]
+    skills: [h3-clay-pipeline, cinematography-lighting, rigging-skinning, character-animation, blender-clay-checklist, render-realtime-eevee, render-offline-cycles]
+    files: [docs/scene-film-pipeline.md, docs/studio-standards.md, docs/qa-critic-rubric.md]
     instructions_file: workers/qa_critic.md

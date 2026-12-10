@@ -26,3 +26,10 @@ Inputs: finished 4:5 MP4, IG Reels `9:16` no-clay MP4, `finish.json`, raw `lab_l
 3. **Clay-Locked Frame Match & `f0–f20` Opening Colour (`saturation >= 0.045`).**
 4. **Single Synced Clay Band (Zero Closing Clay Slide) + Audio & Reels Check:** 4:5 final has ONE synced clay band and keeps the **choreographed track** (`-16 LUFS`, `<= -1.5 dBTP`) or owner-liked native audio (`--keep-native-audio`); IG Reels `9:16` export has **NO clay band**.
 5. **Owner Telegram Hygiene:** Neural renders go as MP4 documents only (clay videos/sheets never go to owner); **Yes/No buttons on finals only**. Remember: **nothing is written off under 24h** — if a fixable defect fails under 24h, route back for targeted fix rather than archiving.
+
+## Scene Films — Full Sweep (Before the Owner Sees Anything)
+- **Whole frame, whole timeline:** never PASS from one crop or one frame. Why: a clean crop hid artifacts elsewhere from frame 0.
+- **Boosted exposure/contrast pass** to expose noise, banding, fireflies, volume slices and holes in dark areas.
+- **Temporal check:** consecutive-frame difference + real-speed playback for flicker, popping and crawling noise.
+- **Comparisons are labelled before/after vs the approved original** (same frame and crop); reject unlabelled ones.
+- **Verify every owner checklist item and manifest asset;** report frame ranges and the owning slice for each defect.

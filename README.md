@@ -51,20 +51,24 @@ An end-to-end 3D animated film and character production team built for local Ble
 
 Since 0.4.0 the same team also runs **Clip Lab**, a fast line for 10-second 3D clips made from fresh dev and maker posts: a beat sheet first (approved by a critic in about two minutes), schematic Blender clay built with the shipped `scene_kit`, ten automatic pre-gate lint checks, styled keyframes from two parallel art directors, MiniMax H3 for fast action and an LTX "rigid" recipe for slow rigid scenes, one locked music track per clip, and owner Yes/No gates before anything is posted.
 
+Since 0.5.0 it also makes **scene films**: one continuous rendered 3D scene built in Blender and rendered on the branch you pick at kickoff, **real-time EEVEE Next** for fast iteration or **offline Cycles** for maximum fidelity (Clip Lab stays the neural third branch). Assets are built and checked in isolation first, one live master scene has an owner per slice, volumes and sims are baked, and every step climbs an evidence ladder (stills, crops, labelled before/after, a 2-second motion test) before a full render starts on your GO. A critic sweeps the whole film at boosted exposure before you see it.
+
 ### Who is on the team
 
 | Role | Kind | What it does |
 |---|---|---|
-| Orchestrator (Producer) | manager | Owns the plan, canon, integration, owner gates and both lines (episodes and Clip Lab) |
-| Planner | manager | Episode script, shot breakdown and look-dev milestones |
-| `scout_producer`, `render_ops` | managers, on demand | Clip Lab: fresh-post scouting by likes per hour; render queues by post expiry, finishing and audio-verified delivery |
+| Orchestrator (Producer) | manager | Owns the plan, canon, integration, owner gates and all three lines (scene films, episodes, Clip Lab); asks the render-branch question at kickoff |
+| Planner | manager | Episode script, shot breakdown, look-dev milestones and the scene-film evidence ladder |
+| `scout_producer`, `render_ops` | managers, on demand | Clip Lab: fresh-post scouting by likes per hour; render queues by post expiry, finishing and audio-verified delivery. Scene films: `render_ops` is the render TD (branch settings, noise and time budget, determinism, render lock) |
+| `fx_artist` | worker | Scene films: volumes, particles, sims and their bakes |
 | `scene_builder`, `art_director`, `art_director_2`, `prompt_build_engineer`, `render_node_ltx` | workers | Clip Lab: clay builds on `scene_kit`, keyframes split by scene, prompts, a secondary LTX node |
 | `critic` | worker | Clip Lab: beat sheet, clay gate (physics first), key glance and final gate with LTX A/B |
 | `modeler_3d`, `rigger_3d`, `animator`, `env_artist`, `videographer`, `sound_director` | workers | Episodes: started on demand in isolated sandboxes (`work/<role>/`) for bounded deliverables |
 | `qa_critic` | worker | Episodes: read-only independent `6×–8×` macro visual and physics critic |
 
-The studio docs live in [`3d-animation-studio/docs/`](3d-animation-studio/docs) (plus 11 reusable skills in [`3d-animation-studio/skills/`](3d-animation-studio/skills), including `clip-lab`, `clip-lab-prompting`, `clip-lab-scene-kit`, `blender-clay-checklist` and `h3-clay-pipeline`):
+The studio docs live in [`3d-animation-studio/docs/`](3d-animation-studio/docs) (plus 13 reusable skills in [`3d-animation-studio/skills/`](3d-animation-studio/skills), including `render-realtime-eevee`, `render-offline-cycles`, `clip-lab`, `clip-lab-prompting`, `clip-lab-scene-kit`, `blender-clay-checklist` and `h3-clay-pipeline`):
 
+- `scene-film-pipeline.md`: the scene film line, stage by stage with owner gates, from brief to archive;
 - `studio-standards.md`: single-integrator sandbox isolation, EU-legal MIT license rules and visual inspection gates;
 - `character-3d-pipeline.md`: pure Blender CAD for robots/props and the Blueprint-Locked Likeness pipeline for organic humanoids;
 - `animation-world-pipeline.md`: Pure-FK locomotion, millimeter prop sockets, clone-instancing decoupling and EEVEE Next AgX NaN-safe lighting;

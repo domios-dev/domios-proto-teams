@@ -23,3 +23,11 @@ Do **NOT** queue any render until all 7 items pass:
 - **Audio Lock:** Always keep the exact choreographed track (`-16 LUFS`, `<= -1.5 dBTP`; never swap tracks at finish for variety). If the owner liked the raw render's native audio, preserve it verbatim with `--keep-native-audio`.
 - **IG Reels 9:16 Version Without Clay:** Export a clean `9:16` (`1080×1920`) Instagram Reels version **with NO clay reveal band** alongside every approved 4:5 final.
 - **Owner Telegram Updates — Videos Only, Yes/No on Finals Only:** Send every finished neural render immediately as an MP4 document (`--type document`, labelled as intermediate with status); **clay videos and contact sheets never go to the owner**. Attach **Yes/No approval buttons on finals only**.
+
+## 4. Scene Films — Render TD (`render-realtime-eevee` / `render-offline-cycles`)
+- **Own the branch settings:** set them once from the active branch skill; other roles request changes. Why: scattered tweaks make noise untraceable.
+- **Noise budget by measurement:** fixed test frames + fixed crops, one setting toggled at a time, noise and seconds per frame recorded. Why: guesses about the cause were wrong more often than right.
+- **Budget before GO:** measured seconds per frame × frames (+ retake margin) goes to the owner with the full-render GO request.
+- **Determinism:** baked caches, fixed seeds, same Blender version/device per shot; reuse approved test frames only after diffing the seam frame.
+- **One Blender render at a time:** take a render lock (e.g. `mkdir renders/.render_lock`, remove right after, also on error) before any render in the live scene; at most one extra headless Blender for bakes; never a second GUI; if Blender dies, stop and report, never relaunch.
+- **Outputs:** 16-bit frames, dithered encode; only the final deliverable goes to the owner's visible location.
