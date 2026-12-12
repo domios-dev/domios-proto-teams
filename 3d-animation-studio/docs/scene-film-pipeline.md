@@ -1,33 +1,32 @@
-# Scene Film Pipeline (`v0.5.0` — Full 3D Scene Films in Blender)
+# Scene film pipeline for Unreal and Blender
 
-The third production line, next to episodes and Clip Lab: one continuous rendered 3D scene film (environment, atmosphere, camera move, sound), built in Blender and rendered on the branch the owner picks. Each stage ends at an owner gate; nothing moves on without it.
+Start with `docs/blockout-first.md`. The Producer owns the story, composition, pace and assessment of each iteration. Respect owner feedback, established camera references and any delegated decisions.
 
-## Line at a glance
-`brief + look refs -> layout & camera -> assets -> set dressing -> look-dev & lighting -> atmosphere & FX -> render-branch choice -> evidence ladder -> critic full sweep -> finishing -> archive`
+## 1. Brief and visual intent
 
-## 1. Brief and look refs — `orchestrator`, `art_director`
-- Write the owner's requirements as a numbered checklist with acceptance criteria; never drop or reinterpret an item silently. Why: the checklist is what every later gate is judged against.
-- Collect 3–6 look refs (mood, palette, time of day, lens) and get owner OK before any modelling. Why: look drift is the costliest rework.
-- Ask the render-branch question here (see section 7) so assets and budgets fit the branch from day one.
+Record what the audience should understand in each shot, what can change and which views or objects must stay fixed. Identify the working engine and known delivery budget. Use reference images to clarify the large forms.
 
-## 2. Layout, blocking and camera — `env_artist`, `animator`
-- Block the set with grey primitives and lock the camera path and timing first. Why: framing decides which assets need detail.
-- Owner approves a grey blocking flythrough (low-res viewport or Workbench) before assets start.
-- Keep camera clearance from geometry on every frame; ease velocity in and out (no abrupt braking). Why: clipping and jerks read instantly at full resolution.
+## 2. Blockout and camera review
 
-## 3. Assets — `modeler_3d` (asset-first)
-- Build and verify every prop/tree/structure in isolation before it enters the scene. Why: defects are cheap to see alone and expensive to find in a dense set.
+1. In one working level or scene, assemble the whole action from simple reversible volumes. Keep existing accepted geometry. Use one writer for coupled visible changes and preserve the owner's manual edits.
+2. Block camera positions, lenses, scale, timing, supports, physical consequences and cuts. Test a rough foreground, a clear subject and layered distance. Compare light and mist as broad values.
+3. Inspect the same key frames at thumbnail size, watch the affected passage at normal speed, then step across the joins. Show the owner the change early. Fix failed shapes in place and repeat the affected check.
+4. Record the approved composition and what to preserve. When the shot still fails, stay in blockout. No asset orders, final bakes or finish work yet.
+
+## 3. Isolated assets after shape approval
+
+- Build and verify each finished replacement in isolation before it enters the live scene. Rough proxies are already in the scene. Why: defects are cheap to see alone and expensive to find in a dense set.
 - Isolated QC = turnaround render on neutral grey + wireframe + scale check against a human-size reference; critic PASS required.
 - Prefer procedural assets in code (bmesh / Geometry Nodes, seeded). Why: re-runnable, tunable and deterministic.
 - Generated meshes (image-to-3D) need cleanup before use: strip loose islands and skirts, fix normals, decimate, re-QC. Retire an asset when cleanup costs more than building it.
-- Keep an asset manifest (path, source, status, owner); the scene uses only manifested, PASSed assets.
+- Keep an asset manifest (path, source, status, owner); the delivery scene uses only approved assets.
 
 ## 4. Set dressing — one live master scene
-- Exactly one master `.blend`; every object/material/collection has one named owner slice. Edit only your slice; message the owner for anything else. Why: parallel edits without ownership overwrite each other.
-- Every change lives in an idempotent build module (`modules/build_<slice>.py`) that can be re-run from scratch or rolled back. Why: ad-hoc GUI edits are unreviewable and lost on crash.
+- Use one current working scene or map in the chosen engine. In Blender keep one master `.blend`; every object/material/collection has one named owner slice. Edit only your slice; message the owner for anything else. Why: parallel edits without ownership overwrite each other.
+- Keep repeatable changes in Studio operations or scoped build modules with exact before and after evidence and a rollback path.
 - Small steps: one focused change per call; save right after it completes, never mid-edit.
 - Instance repeated assets (shared mesh data) and vary transform/shading per instance. Why: memory and believable variety.
-- Leave no empty voids in frame: dress foreground and edges along the camera path.
+- Keep intentional negative space. Dress only gaps that weaken the story or reveal an unfinished edge.
 
 ## 5. Look-dev and lighting — `env_artist`
 - Set one exposure for the film; change brightness with exposure/view transform, not by pushing key lights. Why: hot keys flatten atmosphere and blow highlights.
@@ -40,18 +39,19 @@ The third production line, next to episodes and Clip Lab: one continuous rendere
 - Global haze is a grade (mist pass / compositor depth fog), not one huge dense volume. Why: cheaper, controllable, no stepping.
 - Check volumetric shadows and light shafts on and off; keep the one that reads.
 - Particles near the camera fade alpha by camera distance and cap emission/size. Why: near-lens particles blow out into streaks.
-- Bake all sims, wind, cloth, particles and caches to disk with relative paths before any test render. Why: deterministic frames and no per-render resimulation.
+- Bake all sims, wind, cloth, particles and caches to disk with relative paths before final delivery where applicable. Why: deterministic frames and no per-render resimulation.
 
-## 7. Render-branch choice (asked at kickoff, owner decides)
+## 7. Confirm the delivery route already established at kickoff
 | Owner wants | Branch | Skill |
 |---|---|---|
+| Connected Unreal project | Editor playback, then approved Sequencer job | 3D Studio Spinal Operate |
 | Fast iteration, many looks, real-time preview | EEVEE Next (rasterised) | `skills/render-realtime-eevee` |
 | Maximum fidelity (GI, caustics, true volumes) | Cycles path tracing | `skills/render-offline-cycles` |
 | Stylised neural look from clay | Clip Lab neural line | `skills/h3-clay-pipeline` |
 - Record the branch and the per-frame time budget in the brief; switching branches later re-opens look-dev.
 
 ## 8. Evidence ladder before cost
-Climb one rung at a time; the owner says GO at each rung.
+Use these checks for production finishing. During blockout use only the quick checks from section 2. Honor the agreed owner checkpoints.
 1. Single stills at key frames (preview resolution).
 2. Close-up crops of risky areas (thin geometry, volumes, foliage, highlights).
 3. Labelled before/after vs the approved original (same frame, same crop, slider when possible).

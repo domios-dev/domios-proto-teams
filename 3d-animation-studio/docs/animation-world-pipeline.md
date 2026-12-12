@@ -1,5 +1,9 @@
 # Animation, World Building & EEVEE Next Cinematography Pipeline
 
+## Start with a whole-scene motion study
+
+Use `docs/blockout-first.md`. Test action, pacing, cut direction and sightlines in rough geometry before investing in asset refinement or final animation.
+
 ## A. Character Animation & Physics Discipline (`animator`)
 1. **Pure-FK Relaxed Arms (Kill Robotic A-Pose):**
    - Keep humanoid arms in Pure-FK relaxed pendulums (`upper_arm`, `forearm` in `'YXZ'` hinge plane, natural elbow curve) everywhere except tight prop-contact IK windows.

@@ -51,7 +51,7 @@ An end-to-end 3D animated film and character production team built for local Ble
 
 Since 0.4.0 the same team also runs **Clip Lab**, a fast line for 10-second 3D clips made from fresh dev and maker posts: a beat sheet first (approved by a critic in about two minutes), schematic Blender clay built with the shipped `scene_kit`, ten automatic pre-gate lint checks, styled keyframes from two parallel art directors, MiniMax H3 for fast action and an LTX "rigid" recipe for slow rigid scenes, one locked music track per clip, and owner Yes/No gates before anything is posted.
 
-Since 0.5.0 it also makes **scene films**: one continuous rendered 3D scene built in Blender and rendered on the branch you pick at kickoff, **real-time EEVEE Next** for fast iteration or **offline Cycles** for maximum fidelity (Clip Lab stays the neural third branch). Assets are built and checked in isolation first, one live master scene has an owner per slice, volumes and sims are baked, and every step climbs an evidence ladder (stills, crops, labelled before/after, a 2-second motion test) before a full render starts on your GO. A critic sweeps the whole film at boosted exposure before you see it.
+For **scene films**, start with an editable blockout in the working engine. The Producer compares the same key views and watches the camera move before ordering finished assets. Build and verify each approved replacement in isolation, then put it back at its recorded contacts. Show work in progress early. Save the full quality sweep for delivery. See [Blockout before detail](3d-animation-studio/docs/blockout-first.md).
 
 ### Who is on the team
 
