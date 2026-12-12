@@ -20,6 +20,14 @@ Check an establishing view, the approach, the closest pass and both sides of eac
 
 The Producer watches the result personally. Identify the biggest remaining problem, change one visual relationship, and compare again. Share the working view early and label it as a blockout. A successful command, a geometry measurement or a clean close-up cannot establish that the scene reads.
 
+## Review the moving picture before sound
+
+For a picture-led scene film, keep the working cut silent. During blockout use only provisional frame markers. Watch each pass at normal speed and judge where the eye lands, how long the subject stays readable, acceleration through near objects, changes in focal length and the space left after each reveal. Shorten the travel or allow a longer shot when the image needs time. Review both sides of each cut and each change of world state. Check that the capture respects animated visibility.
+
+Apply accepted working edits in the canonical scene. Keep a rollback copy, point both Play and the visible timeline at the same sequence and verify the camera view and full range. Preserve manual work. Identify the version actually watched when requesting feedback.
+
+A target runtime, an approved shot list and SHAPES APPROVED each leave sound on hold. Record PICTURE LOCK only when the owner approves the moving cut for sound, with the exact sequence revision, frame rate, range and cuts. Only then commission or revise the score, ambience, effects, foley, mix and sync. If the owner reopens pacing, park audio and review the revised motion first. Keep prior audio recoverable. An explicit owner request for a music-led edit or dialogue timing takes precedence for that scope.
+
 ## 4. Decide whether to advance
 
 Use **BLOCKOUT** while the story, silhouette, scale, support, camera, timing or cut is unresolved. Keep the next task at this stage. When all read in the actual shots, record **SHAPES APPROVED** with the reviewer, accepted frames, timing and what must survive replacement. Respect the owner's approval boundary. Where review is delegated, the Producer makes the decision. Do not invent extra owner checkpoints.

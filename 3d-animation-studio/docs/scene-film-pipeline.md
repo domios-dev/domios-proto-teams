@@ -1,5 +1,7 @@
 # Scene film pipeline for Unreal and Blender
 
+For picture-led films, review the canonical moving cut silently at normal speed. Verify that Play and the visible timeline show the same revision and full range. Duration approval alone leaves music, ambience, effects and mixing on hold. Wait for the owner's PICTURE LOCK on the moving edit. Reopen picture review if pacing changes. Respect an explicit music-led or dialogue brief.
+
 Start with `docs/blockout-first.md`. The Producer owns the story, composition, pace and assessment of each iteration. Respect owner feedback, established camera references and any delegated decisions.
 
 ## 1. Brief and visual intent

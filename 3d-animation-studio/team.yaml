@@ -1,6 +1,6 @@
 # 3d-animation-studio: Agentic Team Protocol (ATP) package
 name: rollacode/3d-animation-studio
-version: 0.5.1
+version: 0.5.2
 title: 3D Animation Studio
 description: "Starts with whole-scene blockout and shot review in Unreal or Blender, then produces 3D scene films in Blender on the owner's chosen render branch (real-time EEVEE Next or offline Cycles) with an owner-gated evidence ladder, as well as full stylised 3D animated episodes (characters, rigs, art-directed worlds, Qwen3-TTS voices, lip-sync, multi-shot masters) and first-try beat-synced Clip Lab loops locally across two GPU nodes (MiniMax H3 Ref2VA for fast action + secondary-GPU LTX-2.5 rigid recipe for slow rigid scenes). Includes the reusable Blender scene_kit, 2-minute pre-build beat sheet, 10 pre-gate lab_lint checks, two parallel Art Directors split by scene, expiry-ordered Render Ops, generalized accepted-prompts reference, and 4-stage read-only Critics."
 icon: icon.svg
