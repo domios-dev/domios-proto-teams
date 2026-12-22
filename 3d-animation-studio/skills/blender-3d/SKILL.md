@@ -5,6 +5,10 @@ description: Headless Blender 4.5+ scene construction, clean primitive and hard-
 
 # Blender 4.5+ Fast Workbench Clay & Scene Building
 
+## Before modeling
+
+Start with a whole-scene blockout, even for direct 3D delivery. Use simple editable volumes until the Producer has reviewed the real camera, timing, contacts and silhouettes. Only then begin isolated production meshes.
+
 ## 1. Core Scene Discipline
 - Run headless Blender (`<blender> -b --python build.py`) so every build is deterministic and append-only (`ideas/<idea>/vNNN/scene.blend`).
 - Match frame 0 to the source post's exact recognizable landmarks (`abs(x_clay/W - x_src/W) <= 0.03`). Never paste a photo onto a plane inside a 3D world.

@@ -1,5 +1,9 @@
 # Independent Read-Only 4-Stage Critic & Episode QA Rubric (`v0.4.0`)
 
+## Review the current stage
+
+During BLOCKOUT use the story and shape checks in `docs/blockout-first.md`. A rough proxy is appropriate. Require complete contacts, readable depth and a working cut before recommending the move to detailed assets. Apply the full craft rubric only at the corresponding production stage.
+
 Both **`critic`** (4-stage Clip Lab gatekeeper) and **`qa_critic`** (Episode 8× Macro & Shot QA) are strictly read-only and never edit scenes, keyframes, prompts, or renders. **Always check physics FIRST.**
 
 ## Stage 1 — Beat Sheet Gate (~2 Minutes, BEFORE Blender)

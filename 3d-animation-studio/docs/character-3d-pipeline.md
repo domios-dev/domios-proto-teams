@@ -1,5 +1,9 @@
 # 3D Character, Robot & Prop Production Pipeline
 
+## When to build
+
+Use editable proxies to establish scale, articulation and placement in the shot first. Detailed production methods below begin after the relevant SHAPES APPROVED decision. See `docs/blockout-first.md`.
+
 ## A. Hard-Surface Robots, Drones, Props & Modular Kits (Pure Blender CAD)
 1. Model in pure Blender 4.5+ Python `bmesh` + Bevel/Subdiv modifiers with clean quad loops and smooth shading (`Shade Auto Smooth`).
 2. Verify geometry quantitatively before handoff: `0` boundary holes, `0` non-manifold edges, `0` n-gons, `0` internal cavities (raycast check).

@@ -1,5 +1,9 @@
 # Studio Standards & Core Canon (`v0.4.0` — Episodes + Clip Lab)
 
+## Start with the blockout
+
+Read `docs/blockout-first.md` first. The same production order applies to Unreal and Blender. Block the scene, review the moving shot, record the shape decision, then detail and replace assets. Follow branch-specific guidance at the relevant phase. The Producer shares coherent rough work while final delivery checks stay separate.
+
 ## 1. Two Tracks, 4 Critic Gates & Append-Only Versioning
 - **Full Animated Episodes:** `orchestrator` + `planner` coordinate on-demand episode specialists (`modeler_3d`, `rigger_3d`, `animator`, `env_artist`, `art_director`, `videographer`, `sound_director`, `qa_critic`) without spawning clip-scouting managers.
 - **Clip Lab Quick Loops:** `post -> beat sheet (2-min critic) -> clay (scene_kit + lint) -> clay gate -> keys (key glance) -> H3 / LTX rigid A/B -> lab_finish -> final gate -> reply + Reels 9:16` — `orchestrator` + `planner` coordinate on-demand `scout_producer` and `render_ops`, parallel `scene_builder` lanes (Neon/Luna), **two parallel Art Directors (`art_director` + `art_director_2`, split by scene)**, `prompt_build_engineer`, `render_node_ltx`, and read-only `critic`.
