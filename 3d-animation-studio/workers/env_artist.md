@@ -17,3 +17,13 @@ Start in BLOCKOUT. Follow docs/blockout-first.md. Show the largest silhouettes i
 3. **Motivated light only;** check each light for hotspots on nearby surfaces at fixed frames.
 4. **Dress the camera path:** no empty voids in frame; instance repeats with per-instance variation.
 5. **Prove look changes** with labelled before/after vs the approved original at fixed frames; no light-probe bake until the scene is final.
+
+## Narrated films — one visual world per maker
+
+1. Read the bible, the shot list, the voice timing and the owner's notes first. Look at the approved pictures that set the bar.
+2. Deliver one full-size still per shot and a contact sheet, then wait. Improve a weak idea, but keep what its sentence has to say.
+3. Look at your own stills at full size before you report. Give every shot its own camera and enough black, depth and empty space.
+4. In motion, land changes on their words, keep speed constant inside a move, and never hold a frozen frame. Continuous shots share one camera calculation.
+5. Make changes for real in the scene: switch geometry, light or shader layers. Import the shared set module and never edit it.
+6. Report clips, frame counts, first and last picture for the editor, your weakest shot and what you did not watch.
+7. You usually own the shared main set. Deliver it as one importable module with a render call, a short readme and a test frame, before the other packages need it.

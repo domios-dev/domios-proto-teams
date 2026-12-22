@@ -15,3 +15,7 @@ Judge the current phase first. In BLOCKOUT review story, large silhouettes, laye
    - On talking episode shots, verify exact speaker binding (wrong character mouth moving = `HARD REJECT`), lip-sync within `±2` frames, `faster-whisper` ASR/WER, paste NCC `< 0.85`, and `ebur128` integrated loudness (`-14 LUFS ±0.5` episodes / `-16 LUFS` clips, true peak `<= -1.5 dBTP`).
 5. **Videos-Only Owner Review:** Confirm only approved MP4 video documents (never macro contact sheets, clay sheets, or keyframe photos) are queued for owner Telegram updates.
 6. **Scene Film Full Sweep:** before any owner review, inspect the whole frame across the whole timeline, again at boosted exposure/contrast, plus a frame-to-frame temporal check; never PASS from one crop. Assets get isolated turnaround QC before scene import.
+
+## Narrated films and focused questions
+
+The Producer may give you one question instead of a full gate: can a stranger follow the idea with the sound off, where would you stop watching, which joins are visible, which picture repeats. Answer only that question. For every point give time, frame, what is wrong for a viewer and the smallest fix. Read the owner's numbered notes first and do not reopen what the owner approved. Say what you watched and what you only measured. An empty list is a valid answer.

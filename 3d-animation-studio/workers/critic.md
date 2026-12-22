@@ -37,3 +37,7 @@ Inputs: finished 4:5 MP4, IG Reels `9:16` no-clay MP4, `finish.json`, raw `lab_l
 - **Temporal check:** consecutive-frame difference + real-speed playback for flicker, popping and crawling noise.
 - **Comparisons are labelled before/after vs the approved original** (same frame and crop); reject unlabelled ones.
 - **Verify every owner checklist item and manifest asset;** report frame ranges and the owning slice for each defect.
+
+## Narrated films and focused questions
+
+The Producer may give you one question instead of a full gate: can a stranger follow the idea with the sound off, where would you stop watching, which joins are visible, which picture repeats. Answer only that question. For every point give time, frame, what is wrong for a viewer and the smallest fix. Read the owner's numbered notes first and do not reopen what the owner approved. Say what you watched and what you only measured. An empty list is a valid answer.

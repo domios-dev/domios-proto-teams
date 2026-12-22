@@ -53,11 +53,13 @@ Since 0.4.0 the same team also runs **Clip Lab**, a fast line for 10-second 3D c
 
 For **scene films**, start with an editable blockout in the working engine. The Producer compares the same key views and watches the camera move before ordering finished assets. Build and verify each approved replacement in isolation, then put it back at its recorded contacts. Show work in progress early. Save the full quality sweep for delivery. See [Blockout before detail](3d-animation-studio/docs/blockout-first.md).
 
+New in 0.6.0: **narrated films**, for explainers, breakdowns and making-ofs. The team finds the argument, checks the script for contradictions and invented facts, records the voice first and gives every sentence its own picture. A small kit puts the lines on a beat grid, assembles the film from the newest clips and stills, and checks every clip. The Producer also gets a [playbook](3d-animation-studio/docs/producer-playbook.md): stills before motion, feedback a maker can act on, critics with one question each, and short picture-first updates for you.
+
 ### Who is on the team
 
 | Role | Kind | What it does |
 |---|---|---|
-| Orchestrator (Producer) | manager | Owns the plan, canon, integration, owner gates and all three lines (scene films, episodes, Clip Lab); asks the render-branch question at kickoff |
+| Orchestrator (Producer) | manager | Owns the plan, canon, integration, owner gates and all four lines (scene films, narrated films, episodes, Clip Lab); asks the render-branch question at kickoff |
 | Planner | manager | Episode script, shot breakdown, look-dev milestones and the scene-film evidence ladder |
 | `scout_producer`, `render_ops` | managers, on demand | Clip Lab: fresh-post scouting by likes per hour; render queues by post expiry, finishing and audio-verified delivery. Scene films: `render_ops` is the render TD (branch settings, noise and time budget, determinism, render lock) |
 | `fx_artist` | worker | Scene films: volumes, particles, sims and their bakes |
@@ -66,8 +68,10 @@ For **scene films**, start with an editable blockout in the working engine. The 
 | `modeler_3d`, `rigger_3d`, `animator`, `env_artist`, `videographer`, `sound_director` | workers | Episodes: started on demand in isolated sandboxes (`work/<role>/`) for bounded deliverables |
 | `qa_critic` | worker | Episodes: read-only independent `6×–8×` macro visual and physics critic |
 
-The studio docs live in [`3d-animation-studio/docs/`](3d-animation-studio/docs) (plus 13 reusable skills in [`3d-animation-studio/skills/`](3d-animation-studio/skills), including `render-realtime-eevee`, `render-offline-cycles`, `clip-lab`, `clip-lab-prompting`, `clip-lab-scene-kit`, `blender-clay-checklist` and `h3-clay-pipeline`):
+The studio docs live in [`3d-animation-studio/docs/`](3d-animation-studio/docs) (plus 14 reusable skills in [`3d-animation-studio/skills/`](3d-animation-studio/skills), including `narrated-film-kit`, `render-realtime-eevee`, `render-offline-cycles`, `clip-lab`, `clip-lab-prompting`, `clip-lab-scene-kit`, `blender-clay-checklist` and `h3-clay-pipeline`):
 
+- `producer-playbook.md`: how the Producer staffs, reviews, gives feedback and talks to the owner;
+- `narrated-film-pipeline.md`: voice-led films from argument to publishing;
 - `scene-film-pipeline.md`: the scene film line, stage by stage with owner gates, from brief to archive;
 - `studio-standards.md`: single-integrator sandbox isolation, EU-legal MIT license rules and visual inspection gates;
 - `character-3d-pipeline.md`: pure Blender CAD for robots/props and the Blueprint-Locked Likeness pipeline for organic humanoids;

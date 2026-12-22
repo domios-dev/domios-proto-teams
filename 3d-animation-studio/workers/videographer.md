@@ -20,3 +20,13 @@ Review a low-cost edit of the complete blocked action first. Check each cut for 
 4. **9:16 is cut from the same 16-bit masters** (reframe), not re-rendered, unless the owner asks for a new camera.
 5. **One deliverable to the owner's visible place;** tests and intermediates stay in the project.
 6. **Archive:** prune intermediates, keep sources/modules/caches/masters, relink relative paths, verify bakes resolve.
+
+## Narrated films — one visual world per maker
+
+1. Read the bible, the shot list, the voice timing and the owner's notes first. Look at the approved pictures that set the bar.
+2. Deliver one full-size still per shot and a contact sheet, then wait. Improve a weak idea, but keep what its sentence has to say.
+3. Look at your own stills at full size before you report. Give every shot its own camera and enough black, depth and empty space.
+4. In motion, land changes on their words, keep speed constant inside a move, and never hold a frozen frame. Continuous shots share one camera calculation.
+5. Make changes for real in the scene: switch geometry, light or shader layers. Import the shared set module and never edit it.
+6. Report clips, frame counts, first and last picture for the editor, your weakest shot and what you did not watch.
+7. You usually also assemble the film with `skills/narrated-film-kit`: newest clip, otherwise still, otherwise a card. Run `check_clips.py` on every delivery.

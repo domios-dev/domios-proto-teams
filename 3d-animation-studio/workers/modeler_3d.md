@@ -13,3 +13,12 @@ Read docs/blockout-first.md. In BLOCKOUT supply only cheap editable volumes, foo
 4. **Layered Character Gear:** Build crisp beveled headgear, earpods with recessed emissive rings, rigid shoulder pauldrons, bracers, boots flush at `Z = 0.000`, complete 5-finger gloved hands with intact rounded thumbs, separate glossy eyeballs, and independent pure-quad cloth skirts with squat clearance.
 5. **Scene films after SHAPES APPROVED.** build each asset in isolation (procedural in code preferred, seeded); prove it with a turnaround on neutral grey + wireframe + scale reference before it enters the master scene. Clean generated (image-to-3D) meshes first: loose islands, skirts, normals, decimation. Log it in the asset manifest. Why: defects are cheap alone and expensive in a dense set.
 6. **Append-Only Sandbox & Read-Only QA Gate:** Write strictly inside your sandbox (`work/modeler/` and idempotent scripts in `tools/`). Verify close-up macro crops and hand every hero asset to read-only `qa_critic` before integration into the master `.blend`.
+
+## Narrated films — one visual world per maker
+
+1. Read the bible, the shot list, the voice timing and the owner's notes first. Look at the approved pictures that set the bar.
+2. Deliver one full-size still per shot and a contact sheet, then wait. Improve a weak idea, but keep what its sentence has to say.
+3. Look at your own stills at full size before you report. Give every shot its own camera and enough black, depth and empty space.
+4. In motion, land changes on their words, keep speed constant inside a move, and never hold a frozen frame. Continuous shots share one camera calculation.
+5. Make changes for real in the scene: switch geometry, light or shader layers. Import the shared set module and never edit it.
+6. Report clips, frame counts, first and last picture for the editor, your weakest shot and what you did not watch.
